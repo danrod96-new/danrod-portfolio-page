@@ -323,13 +323,14 @@ export const projects = [
     category: 'contrib',
     year: 2025,
     role: { en: 'Author', es: 'Autor' },
-    metric: { en: '3.9k sites', es: '3,9 mil sitios' },
+    metric: { en: '4.1k sites', es: '4,1 mil sitios' },
     description: {
       en: 'Brings back deprecated jQuery helpers ($.trim, $.isFunction, $.camelCase…) so legacy Drupal code keeps working during jQuery 4 upgrades.',
       es: 'Recupera funciones obsoletas de jQuery ($.trim, $.isFunction, $.camelCase…) para que el código heredado de Drupal siga funcionando al actualizar a jQuery 4.',
     },
     tags: ['Drupal', 'JavaScript', 'jQuery'],
     url: 'https://www.drupal.org/project/jquery_deprecated_functions',
+    post: 'jquery-deprecated-functions',
     cover: 'jquery-deprecated',
     alt: {
       en: 'jQuery Deprecated logo: the jQuery wordmark with the word “Deprecated” on a paper texture',
