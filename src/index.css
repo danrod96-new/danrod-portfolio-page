@@ -1257,6 +1257,7 @@ h3 {
 }
 /* Links inside running text are underlined, not told apart by colour alone. */
 .contact__privacy a,
+.contact__email a,
 .prose a {
   text-decoration: underline;
   text-underline-offset: 2px;

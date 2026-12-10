@@ -108,6 +108,7 @@ const en = {
   contact: {
     title: 'Let’s build something',
     sub: 'Drupal builds, migrations and upgrades, custom modules, accessibility work or DevOps — I’m happy to talk it through.',
+    emailNote: 'Prefer not to use the form? You can reach me by email at',
     name: 'Name',
     email: 'Your email',
     message: 'Message',
@@ -238,6 +239,7 @@ const es = {
   contact: {
     title: 'Construyamos algo juntos',
     sub: 'Desarrollo en Drupal, migraciones y actualizaciones, módulos personalizados, accesibilidad o DevOps: con gusto lo conversamos.',
+    emailNote: '¿Prefieres no usar el formulario? Puedes escribirme a',
     name: 'Nombre',
     email: 'Tu correo',
     message: 'Mensaje',

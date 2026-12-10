@@ -5,6 +5,7 @@
 export const profile = {
   name: 'Daniel Rodriguez',
   handle: 'danrod',
+  email: 'danrodsec@proton.me',
   title: { en: 'Full Stack Web Developer', es: 'Desarrollador Web Full Stack' },
   roles: {
     en: ['Drupal Developer', 'Full Stack Web Developer', 'React / JavaScript Developer', 'DevOps & Linux Sysadmin', 'Drupal Contributor'],

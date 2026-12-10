@@ -53,6 +53,9 @@ export default function Contact() {
         <Reveal className="section__head">
           <h2>{t.contact.title}</h2>
           <p className="section__sub">{t.contact.sub}</p>
+          <p className="section__sub contact__email">
+            {t.contact.emailNote} <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+          </p>
         </Reveal>
         <Reveal className="contact__card card">
           {status === 'sent' ? (
