@@ -51,6 +51,7 @@ export default function About() {
             <p>
               {t.about.body} {p(profile.learning)}
             </p>
+            <p>{t.about.migration}</p>
             <div className="about__meta">
               <div>
                 <h3 className="mono">{t.about.education}</h3>

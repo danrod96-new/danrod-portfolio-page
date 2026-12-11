@@ -33,6 +33,7 @@ const en = {
   about: {
     title: 'About me',
     body: 'I like projects that push me to learn something new. I enjoy explaining technical ideas to people who aren’t technical, and I always get a kick out of closing an issue an end user reported.',
+    migration: 'With Drupal 7 past end of life, I help teams move to Drupal 11: auditing the old site, rebuilding its content model and contrib functionality, and moving content, users and files with the core and contrib Migrate modules. My latest was a multi-domain platform with Domain Access, Organic Groups and subscription tiers, now on Drupal 11 with CI/CD deploys.',
     education: 'Education',
     community: 'Community',
     portrait: (name) => `${name}, smiling, in a patterned short-sleeve shirt on a balcony with city buildings and the sea in the background`,
@@ -164,6 +165,7 @@ const es = {
   about: {
     title: 'Sobre mí',
     body: 'Me gustan los proyectos que me obligan a aprender algo nuevo. Disfruto explicando ideas técnicas a personas no técnicas, y siempre siento una gran satisfacción cuando se resuelve un problema reportado por el usuario final.',
+    migration: 'Con Drupal 7 ya sin soporte, ayudo a los equipos a pasar a Drupal 11: audito el sitio anterior, reconstruyo su modelo de contenido y su funcionalidad contribuida, y traslado contenidos, usuarios y archivos con los módulos Migrate del núcleo y contribuidos. El más reciente fue una plataforma multidominio con Domain Access, Organic Groups y niveles de suscripción, que hoy funciona en Drupal 11 con despliegues CI/CD.',
     education: 'Educación',
     community: 'Comunidad',
     portrait: (name) => `${name}, sonriente, con una camisa estampada de manga corta en un balcón con edificios de la ciudad y el mar al fondo`,
