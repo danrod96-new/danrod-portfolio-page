@@ -10,6 +10,7 @@ import BlogIndex from './components/BlogIndex.jsx'
 import Privacy from './components/Privacy.jsx'
 import Terminal from './components/Terminal.jsx'
 import Contact from './components/Contact.jsx'
+import Social from './components/Social.jsx'
 import { profile } from './data.js'
 import { useLang } from './lang.js'
 import { useHash } from './hooks/useHash.js'
@@ -73,6 +74,7 @@ export default function App({ pathname: fullPath = window.location.pathname }) {
       <footer className="footer">
         <div className="container footer__inner">
           <p className="muted">© {new Date().getFullYear()} {profile.name}</p>
+          <Social />
           <p className="muted mono">
             <a href={path('/privacy/')}>{t.footer.privacy}</a>
             <span aria-hidden="true"> · </span>

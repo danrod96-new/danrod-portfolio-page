@@ -1326,10 +1326,24 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 10px;
 }
 .footer p {
   margin: 0;
+}
+.social {
+  display: flex;
+  gap: 16px;
+}
+.social a {
+  display: flex;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.social a:hover,
+.social a:focus-visible {
+  color: var(--accent);
 }
 
 /* ---------- responsive ---------- */
