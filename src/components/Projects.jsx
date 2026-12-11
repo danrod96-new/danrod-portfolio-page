@@ -160,9 +160,13 @@ export default function Projects({ tag: activeTag, onClearTag }) {
     openerRef.current?.focus()
   }
 
-  // A skill picked from the Skills section searches across every category.
+  // A skill picked from the Skills section searches across every category. Focus moves to the line naming the
+  // filter, so keyboard and screen-reader users land on the results rather than staying back in Skills.
+  const tagRef = useRef(null)
   useEffect(() => {
-    if (activeTag) setCategory('all')
+    if (!activeTag) return
+    setCategory('all')
+    tagRef.current?.focus({ preventScroll: true })
   }, [activeTag])
 
   const list = useMemo(() => {
@@ -207,7 +211,7 @@ export default function Projects({ tag: activeTag, onClearTag }) {
         </div>
 
         {activeTag && (
-          <p className="active-tag">
+          <p className="active-tag" ref={tagRef} tabIndex={-1}>
             {t.work.tagged} <strong>{tag(activeTag)}</strong>
             <button className="link" onClick={onClearTag}>{t.work.clear}</button>
           </p>
@@ -217,11 +221,14 @@ export default function Projects({ tag: activeTag, onClearTag }) {
         <p className="sr-only" role="status">{t.work.results(list.length)}</p>
 
         <div className="grid">
-          {list.map((pr) => (
+          {list.map((pr, i) => (
             <div className="project-cell" key={pr.url || pr.repo} onMouseMove={tilt} onMouseLeave={untilt}>
               <button
                 className={`project card project--${pr.category} ${pr.post ? 'project--has-post' : ''}`}
                 onClick={(e) => open(e, pr)}
+                // Named by the title alone (not the screenshot, metric and tags too), with the summary as its description.
+                aria-labelledby={`project-${i}-title`}
+                aria-describedby={`project-${i}-desc`}
               >
                 <span className="project__glow" aria-hidden="true" />
                 {pr.cover && <Cover project={pr} />}
@@ -230,9 +237,9 @@ export default function Projects({ tag: activeTag, onClearTag }) {
                   <span className="project__cat mono">{t.work.category[pr.category]}</span>
                   <span className="project__year mono">{pr.year}</span>
                 </span>
-                <span className="project__title">{p(pr.title)}</span>
+                <span className="project__title" id={`project-${i}-title`}>{p(pr.title)}</span>
                 <span className="project__metric">{p(pr.metric)}</span>
-                <span className="project__desc">{p(pr.description)}</span>
+                <span className="project__desc" id={`project-${i}-desc`}>{p(pr.description)}</span>
                 <span className="tags">
                   {pr.tags.slice(0, 4).map((tg) => (
                     <span className={`tag ${tg === activeTag ? 'is-match' : ''}`} key={tg}>{tag(tg)}</span>
@@ -241,7 +248,7 @@ export default function Projects({ tag: activeTag, onClearTag }) {
               </button>
               {pr.post && (
                 <a className="project__post mono" href={path(`/blog/${pr.post}/`)}>
-                  {t.work.readPost} →
+                  {t.work.readPost} <span aria-hidden="true">→</span>
                 </a>
               )}
             </div>

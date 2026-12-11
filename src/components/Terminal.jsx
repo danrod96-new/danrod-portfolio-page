@@ -61,10 +61,13 @@ export default function Terminal() {
       const i = hIndex - 1
       setHIndex(i)
       setValue(i >= 0 ? history[i] : '')
-    } else if (e.key === 'Tab') {
-      e.preventDefault()
-      const match = Object.keys(commands).find((c) => c.startsWith(value) && value)
-      if (match) setValue(match)
+    } else if (e.key === 'Tab' && !e.shiftKey) {
+      // Tab completes a command only when there's one to complete; otherwise it moves focus on as usual.
+      const match = Object.keys(commands).find((c) => c.startsWith(value) && value && c !== value)
+      if (match) {
+        e.preventDefault()
+        setValue(match)
+      }
     }
   }
 

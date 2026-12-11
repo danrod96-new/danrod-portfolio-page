@@ -15,7 +15,7 @@ import { profile } from './data.js'
 import { useLang } from './lang.js'
 import { useHash } from './hooks/useHash.js'
 import { stripLang } from './paths.js'
-import { initialTheme } from './preferences.js'
+import { initialTheme, prefersReducedMotion } from './preferences.js'
 
 // `pathname` is given only by the build-time render (src/entry-server.jsx), where there's no address bar.
 export default function App({ pathname: fullPath = window.location.pathname }) {
@@ -45,7 +45,7 @@ export default function App({ pathname: fullPath = window.location.pathname }) {
 
   function pickSkill(skill) {
     setTag(skill)
-    document.getElementById('work').scrollIntoView({ behavior: 'smooth' })
+    document.getElementById('work').scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
   }
 
   return (

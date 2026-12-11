@@ -1519,12 +1519,15 @@ h3 {
     border-bottom: 1px solid var(--border);
     transform: translateY(-8px);
     opacity: 0;
+    /* hidden, not just transparent, so its links leave the Tab order and the screen-reader view while closed */
+    visibility: hidden;
     pointer-events: none;
     transition: all 0.25s;
   }
   .nav.is-open .nav__links {
     transform: none;
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
   }
   .nav.is-open {

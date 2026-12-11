@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { languages, useLang } from '../lang.js'
 import Flag from './Flag.jsx'
 
@@ -36,9 +36,24 @@ export default function Nav({ theme, onToggleTheme, page }) {
     }
   }, [page])
 
+  // Escape closes the mobile menu and puts focus back on the button that opened it.
+  const burgerRef = useRef(null)
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      burgerRef.current?.focus()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
+
   const nextTheme = theme === 'dark' ? 'light' : 'dark'
   // Section links point back to the home page from a post or the privacy page.
   const home = page === 'home' ? '' : path('/')
+  // The section in view on the home page, or Blog on a post or the blog index.
+  const current = (id) => (page === 'home' && active === id) || ((page === 'post' || page === 'blog') && id === 'blog')
 
   return (
     <nav className={`nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`} aria-label="Main">
@@ -48,13 +63,13 @@ export default function Nav({ theme, onToggleTheme, page }) {
           <span className="muted">~/</span>
           <span className="gradient-text">danrod</span>
         </a>
-        <button className="nav__burger" aria-label={t.nav.menu} aria-expanded={open} onClick={() => setOpen(!open)}>
+        <button ref={burgerRef} className="nav__burger" aria-controls="nav-links" aria-label={t.nav.menu} aria-expanded={open} onClick={() => setOpen(!open)}>
           <span /><span />
         </button>
-        <ul className="nav__links">
+        <ul className="nav__links" id="nav-links">
           {sections.map((id) => (
             <li key={id}>
-              <a href={`${home}#${id}`} className={(page === 'home' && active === id) || ((page === 'post' || page === 'blog') && id === 'blog') ? 'is-active' : ''} onClick={() => setOpen(false)}>
+              <a href={`${home}#${id}`} className={current(id) ? 'is-active' : ''} aria-current={current(id) ? 'location' : undefined} onClick={() => setOpen(false)}>
                 {t.nav[id]}
               </a>
             </li>
