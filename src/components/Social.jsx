@@ -38,3 +38,19 @@ export default function Social() {
     </ul>
   )
 }
+
+// Drupal Association membership badge, linking to the Drupal.org profile that shows the membership.
+// Drawn inline (no hotlinked image) so it follows the site's theme colours.
+export function DaBadge() {
+  const { t } = useLang()
+
+  return (
+    <a className="da-badge" href={profile.links.drupal} target="_blank" rel="noreferrer">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d={icons.drupal} />
+      </svg>
+      {t.footer.daMember}
+      <span className="sr-only"> {t.newTab}</span>
+    </a>
+  )
+}

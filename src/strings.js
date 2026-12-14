@@ -124,7 +124,7 @@ const en = {
     subject: (name) => `New message from ${name} via danrod.ca`,
     archive: 'GitHub (archive)',
   },
-  footer: { top: 'back to top ↑', privacy: 'Privacy' },
+  footer: { top: 'back to top ↑', privacy: 'Privacy', daMember: 'Drupal Association Member' },
   privacy: {
     home: 'Home',
     updated: (date) => `Last updated ${date}`,
@@ -257,7 +257,7 @@ const es = {
     subject: (name) => `New message from ${name} via danrod.ca`,
     archive: 'GitHub (archivo)',
   },
-  footer: { top: 'volver arriba ↑', privacy: 'Privacidad' },
+  footer: { top: 'volver arriba ↑', privacy: 'Privacidad', daMember: 'Miembro de la Drupal Association' },
   privacy: {
     home: 'Inicio',
     updated: (date) => `Última actualización: ${date}`,
