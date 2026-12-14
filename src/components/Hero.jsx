@@ -4,6 +4,9 @@ import { profile } from '../data.js'
 import { useLang } from '../lang.js'
 import { prefersReducedMotion } from '../preferences.js'
 
+// public/drupal-association-member.svg: the official individual member badge from drupal.org, self-hosted.
+const daBadge = `${import.meta.env.BASE_URL}drupal-association-member.svg`
+
 // Types each role in turn. While paused it shows the current role in full and stops.
 function useTypewriter(words, paused, speed = 70, pause = 1600) {
   const [index, setIndex] = useState(0)
@@ -73,6 +76,9 @@ export default function Hero() {
           </a>
           <a className="btn btn--ghost" href="#work">
             {t.hero.work}
+          </a>
+          <a className="hero__da" href={profile.links.drupal} target="_blank" rel="noreferrer">
+            <img src={daBadge} width="58" height="48" alt={`${t.footer.daMember} ${t.newTab}`} />
           </a>
         </div>
         <ul className="hero__social">

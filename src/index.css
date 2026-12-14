@@ -514,7 +514,22 @@ h3 {
 .hero__cta {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
+}
+.hero__da {
+  display: flex;
+  margin-left: 4px;
+  transition: transform 0.2s;
+}
+.hero__da:hover,
+.hero__da:focus-visible {
+  transform: scale(1.06);
+}
+.hero__da img {
+  display: block;
+  width: auto;
+  height: 48px;
 }
 .hero__social {
   display: flex;
