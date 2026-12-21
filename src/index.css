@@ -806,6 +806,24 @@ h3 {
   border-color: var(--accent);
   box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.15);
 }
+.work-group + .work-group {
+  margin-top: 56px;
+}
+.work-group__title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.work-group__count {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
 .active-tag {
   margin: -8px 0 24px;
   color: var(--muted);

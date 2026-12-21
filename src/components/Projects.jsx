@@ -3,6 +3,9 @@ import { categories, projects } from '../data.js'
 import Reveal from './Reveal.jsx'
 import { useLang } from '../lang.js'
 
+// Order of the groups in the "All" view.
+const groupOrder = ['client', 'contrib', 'oss']
+
 const shots = Object.fromEntries(
   Object.entries(import.meta.glob('../assets/sites/*.webp', { eager: true, import: 'default' })).map(([path, url]) => [
     path.split('/').pop().replace('.webp', ''),
@@ -183,6 +186,43 @@ export default function Projects({ tag: activeTag, onClearTag }) {
     return c
   }, [])
 
+  // Each card's ids come from its position in the filtered list, so they stay unique across groups.
+  const card = (pr) => {
+    const i = list.indexOf(pr)
+    return (
+      <div className="project-cell" key={pr.url || pr.repo} onMouseMove={tilt} onMouseLeave={untilt}>
+        <button
+          className={`project card project--${pr.category} ${pr.post ? 'project--has-post' : ''}`}
+          onClick={(e) => open(e, pr)}
+          // Named by the title alone (not the screenshot, metric and tags too), with the summary as its description.
+          aria-labelledby={`project-${i}-title`}
+          aria-describedby={`project-${i}-desc`}
+        >
+          <span className="project__glow" aria-hidden="true" />
+          {pr.cover && <Cover project={pr} />}
+          {(pr.category === 'client' || pr.shot) && <BrowserShot project={pr} />}
+          <span className="project__top">
+            <span className="project__cat mono">{t.work.category[pr.category]}</span>
+            <span className="project__year mono">{pr.year}</span>
+          </span>
+          <span className="project__title" id={`project-${i}-title`}>{p(pr.title)}</span>
+          <span className="project__metric">{p(pr.metric)}</span>
+          <span className="project__desc" id={`project-${i}-desc`}>{p(pr.description)}</span>
+          <span className="tags">
+            {pr.tags.slice(0, 4).map((tg) => (
+              <span className={`tag ${tg === activeTag ? 'is-match' : ''}`} key={tg}>{tag(tg)}</span>
+            ))}
+          </span>
+        </button>
+        {pr.post && (
+          <a className="project__post mono" href={path(`/blog/${pr.post}/`)}>
+            {t.work.readPost} <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
+    )
+  }
+
   return (
     <section className="section" id="work">
       <div className="container">
@@ -220,41 +260,25 @@ export default function Projects({ tag: activeTag, onClearTag }) {
         {/* Announces how many projects match after each filter or search. */}
         <p className="sr-only" role="status">{t.work.results(list.length)}</p>
 
-        <div className="grid">
-          {list.map((pr, i) => (
-            <div className="project-cell" key={pr.url || pr.repo} onMouseMove={tilt} onMouseLeave={untilt}>
-              <button
-                className={`project card project--${pr.category} ${pr.post ? 'project--has-post' : ''}`}
-                onClick={(e) => open(e, pr)}
-                // Named by the title alone (not the screenshot, metric and tags too), with the summary as its description.
-                aria-labelledby={`project-${i}-title`}
-                aria-describedby={`project-${i}-desc`}
-              >
-                <span className="project__glow" aria-hidden="true" />
-                {pr.cover && <Cover project={pr} />}
-                {(pr.category === 'client' || pr.shot) && <BrowserShot project={pr} />}
-                <span className="project__top">
-                  <span className="project__cat mono">{t.work.category[pr.category]}</span>
-                  <span className="project__year mono">{pr.year}</span>
-                </span>
-                <span className="project__title" id={`project-${i}-title`}>{p(pr.title)}</span>
-                <span className="project__metric">{p(pr.metric)}</span>
-                <span className="project__desc" id={`project-${i}-desc`}>{p(pr.description)}</span>
-                <span className="tags">
-                  {pr.tags.slice(0, 4).map((tg) => (
-                    <span className={`tag ${tg === activeTag ? 'is-match' : ''}`} key={tg}>{tag(tg)}</span>
-                  ))}
-                </span>
-              </button>
-              {pr.post && (
-                <a className="project__post mono" href={path(`/blog/${pr.post}/`)}>
-                  {t.work.readPost} <span aria-hidden="true">→</span>
-                </a>
-              )}
-            </div>
-          ))}
-          {list.length === 0 && <p className="empty">{t.work.empty}</p>}
-        </div>
+        {list.length === 0 ? (
+          <p className="empty">{t.work.empty}</p>
+        ) : category === 'all' ? (
+          // In the "All" view the projects are grouped by kind, each under its own heading; groups with no match are left out.
+          groupOrder.map((c) => {
+            const items = list.filter((pr) => pr.category === c)
+            if (!items.length) return null
+            return (
+              <div className="work-group" key={c}>
+                <h3 className="work-group__title">
+                  {t.work.groups[c]} <span className="work-group__count mono">{items.length}</span>
+                </h3>
+                <div className="grid">{items.map(card)}</div>
+              </div>
+            )
+          })
+        ) : (
+          <div className="grid">{list.map(card)}</div>
+        )}
       </div>
       {selected && <ProjectModal project={selected} onClose={close} />}
     </section>
