@@ -3,6 +3,16 @@
    5.3.0: one file per character set covers every weight. The browser only downloads latin-ext when a page uses
    one of its characters. Both fonts are under the SIL Open Font License (OFL-*.txt in this folder). */
 
+/* Cookie, only for the Buy Me a Coffee button, from @fontsource/cookie 5.3.1 (latin, which covers Spanish). Also
+   under the SIL Open Font License (OFL-Cookie.txt). The browser only downloads it when the button is on the page. */
+@font-face {
+  font-family: 'Cookie';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/cookie-latin-400-normal.woff2) format('woff2');
+}
+
 /* latin */
 @font-face {
   font-family: 'Inter';

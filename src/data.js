@@ -36,6 +36,7 @@ export const profile = {
     githubOld: 'https://github.com/danrod96',
     drupal: 'https://www.drupal.org/u/danrod',
     linkedin: 'https://www.linkedin.com/in/daniel-rodriguez-38951884/',
+    coffee: 'https://www.buymeacoffee.com/danrod',
   },
 }
 

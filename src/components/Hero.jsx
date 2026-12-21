@@ -85,6 +85,16 @@ export default function Hero() {
           <li><a href={profile.links.github} target="_blank" rel="noreferrer">GitHub<span className="sr-only"> {t.newTab}</span></a></li>
           <li><a href={profile.links.drupal} target="_blank" rel="noreferrer">Drupal.org<span className="sr-only"> {t.newTab}</span></a></li>
           <li><a href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn<span className="sr-only"> {t.newTab}</span></a></li>
+          {/* Styled after the Buy Me a Coffee button, as a plain link: their embed script loads third-party files. */}
+          <li>
+            <a className="coffee" href={profile.links.coffee} target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                <path fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5v3M12 2.5v3" />
+              </svg>
+              {t.hero.coffee}
+              <span className="sr-only"> {t.newTab}</span>
+            </a>
+          </li>
         </ul>
       </div>
       <button className="hero__pause mono" onClick={() => setPaused(!paused)}>
