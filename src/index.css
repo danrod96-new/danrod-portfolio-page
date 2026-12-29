@@ -1507,6 +1507,18 @@ h3 {
   max-width: 100%;
   border-radius: 10px;
 }
+.prose table {
+  width: 100%;
+  margin: 0 0 1.2em;
+  border-collapse: collapse;
+}
+.prose th,
+.prose td {
+  padding: 0.55em 0.8em 0.55em 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
 .prose blockquote {
   padding: 4px 18px;
   border-left: 3px solid var(--accent);
@@ -1519,6 +1531,8 @@ h3 {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 1px 6px;
+  /* Long paths and names wrap instead of making the page scroll sideways on phones. */
+  overflow-wrap: anywhere;
 }
 .prose pre {
   overflow-x: auto;
