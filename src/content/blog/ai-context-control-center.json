@@ -14,9 +14,18 @@
     "en": "Context Control Center (ai_context) just reached 1.0. It gives every AI feature on a Drupal site the same approved guidance: brand voice, product facts, legal rules. What the module does, and the 39 issues I'm credited on, from Dynamic Entity Reference support in taxonomy scopes to its SECURITY.md.",
     "es": "Context Control Center (ai_context) acaba de llegar a la 1.0. Le da a cada función de IA de un sitio Drupal las mismas pautas aprobadas: la voz de la marca, los datos de los productos, las reglas legales. Qué hace el módulo y los 39 issues en los que tengo crédito, desde el soporte de Dynamic Entity Reference en el alcance por taxonomía hasta su SECURITY.md."
   },
+  "image": {
+    "src": "/blog/context-control-center-card.webp",
+    "alt": {
+      "en": "Slide titled “Same context library, five AI features”: Agents and Automators ship with Context Control Center, while CKEditor, Translate and Validations come from their own projects. The footer says “Write it once. Every connected AI feature uses it.”",
+      "es": "Diapositiva titulada “Same context library, five AI features” (la misma biblioteca de contexto, cinco funciones de IA): Agents y Automators vienen con Context Control Center, mientras que CKEditor, Translate y Validations son proyectos aparte. Al pie dice “Write it once. Every connected AI feature uses it.” (escríbelo una vez y lo usan todas las funciones de IA conectadas)"
+    }
+  },
   "body": {
     "en": [
       "On 4 December 2026 the Drupal AI Initiative announced **[Context Control Center 1.0](https://www.drupal.org/about/ai/initiatives/blog/context-control-center-10-keep-every-ai-feature-on-your-drupal-site-on-brand)**, the first stable release of the [`ai_context`](https://www.drupal.org/project/ai_context) module. The announcement thanks 124 people from 60 organizations who worked on more than 600 issues, and I’m one of the 35 people credited on ten or more: **39 issues**, as [danrod](https://www.drupal.org/u/danrod). Here’s what the module does and what I worked on.",
+      "",
+      "![Slide titled “Same context library, five AI features”: Agents and Automators ship with Context Control Center, while CKEditor, Translate and Validations come from their own projects. The footer says “Write it once. Every connected AI feature uses it.”](/blog/context-control-center.webp)",
       "",
       "## The problem it solves",
       "",
@@ -77,6 +86,8 @@
     ],
     "es": [
       "El 4 de diciembre de 2026, la Drupal AI Initiative anunció **[Context Control Center 1.0](https://www.drupal.org/about/ai/initiatives/blog/context-control-center-10-keep-every-ai-feature-on-your-drupal-site-on-brand)**, la primera versión estable del módulo [`ai_context`](https://www.drupal.org/project/ai_context). El anuncio agradece a 124 personas de 60 organizaciones que trabajaron en más de 600 issues, y soy una de las 35 personas con crédito en diez o más: **39 issues**, como [danrod](https://www.drupal.org/u/danrod). Esto es lo que hace el módulo y en lo que trabajé.",
+      "",
+      "![Diapositiva titulada “Same context library, five AI features” (la misma biblioteca de contexto, cinco funciones de IA): Agents y Automators vienen con Context Control Center, mientras que CKEditor, Translate y Validations son proyectos aparte. Al pie dice “Write it once. Every connected AI feature uses it.” (escríbelo una vez y lo usan todas las funciones de IA conectadas)](/blog/context-control-center.webp)",
       "",
       "## El problema que resuelve",
       "",
