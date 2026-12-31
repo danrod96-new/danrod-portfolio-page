@@ -1052,6 +1052,13 @@ export const publications = [
       es: 'Cómo encontrar errores en Drupal con Drush, Devel, los registros de la base de datos y Xdebug, y luego con perfiles de memoria y strace o tcpdump para pantallas en blanco en producción.',
     },
     tags: ['Drupal', 'Linux'],
+    image: {
+      src: '/blog/drupal-troubleshooting.webp',
+      alt: {
+        en: 'Five people gathered around a computer screen in a dim office, one of them pointing at it',
+        es: 'Cinco personas reunidas frente a la pantalla de un computador en una oficina con poca luz; una de ellas la señala',
+      },
+    },
   },
   {
     title: 'PHPUnit Testing for your Drupal modules',
