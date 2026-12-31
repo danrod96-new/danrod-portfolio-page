@@ -968,6 +968,13 @@ export const publications = [
       es: 'Cómo configurar el módulo Paragraphs de Drupal para crear componentes de página reutilizables en sitios de salud, con ejemplos de las secciones que suelen necesitar.',
     },
     tags: ['Drupal'],
+    image: {
+      src: '/blog/drupal-paragraphs-healthcare.webp',
+      alt: {
+        en: 'Hands of a person in a white coat typing on a laptop, next to a clipboard and pen on a white desk',
+        es: 'Manos de una persona con bata blanca que escribe en un portátil, junto a un portapapeles y un bolígrafo sobre un escritorio blanco',
+      },
+    },
   },
   {
     title: 'Best Drupal Modules for Government Websites',
