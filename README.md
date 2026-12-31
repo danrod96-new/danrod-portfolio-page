@@ -54,6 +54,19 @@ language (`/blog/<slug>/og.png`, `/es/blog/<slug>/og.png`) with its title, tags,
   [highlight.js](https://highlightjs.org/) supports). This happens while building ([`scripts/markdown.js`](scripts/markdown.js)),
   so no highlighter is sent to visitors; the colours are the `--code-*` tokens in `src/index.css`.
 - Images go in `public/blog/` and use `![What the image shows](/blog/picture.webp)`; the text in brackets is the alt text, so always fill it in.
+- YouTube videos use a `youtube` code block, with the ID from the video's address (`youtube.com/watch?v=<id>`):
+
+  ````markdown
+  ```youtube
+  id: VIDEO_ID
+  title: What the video is called
+  image: /blog/my-video.webp
+  ```
+  ````
+
+  Visitors see the picture (16:9, in `public/blog/`), a play button and a note that playing loads the video from YouTube.
+  Nothing is requested from YouTube before that click, so the site needs no cookie popup. **Before publishing the first
+  video**, add YouTube to the privacy policy ([`src/content/privacy.js`](src/content/privacy.js)); `npm test` fails until you do.
 - Optional `"image": { "src": "/blog/picture.webp", "alt": { "en": "…", "es": "…" } }` shows a picture at the top of the post's card.
   It isn't added to the post itself; put it in `body` too if you want it there.
 - `"draft": true` shows the post in `npm run dev` only, not on the live site.

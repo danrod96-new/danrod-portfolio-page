@@ -188,7 +188,7 @@ for (const lang of languages) {
         backLabel: t.blog.all,
         title,
         meta: `${escape(t.blog.by(post.author))} · <time datetime="${post.date}">${date}</time>`,
-        html: localizeLinks(renderMarkdown(body), lang),
+        html: localizeLinks(renderMarkdown(body, lang), lang),
       }),
       jsonLd: [
         {

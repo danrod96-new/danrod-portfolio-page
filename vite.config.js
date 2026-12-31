@@ -5,7 +5,7 @@ import { readingMinutes, renderMarkdown } from './scripts/markdown.js'
 // Each language's value of a post field: { en, es } or a single value for both.
 const perLang = (value, fn) =>
   value && typeof value === 'object' && !Array.isArray(value)
-    ? Object.fromEntries(Object.entries(value).map(([lang, v]) => [lang, fn(v)]))
+    ? Object.fromEntries(Object.entries(value).map(([lang, v]) => [lang, fn(v, lang)]))
     : fn(value)
 
 // Blog posts (src/content/blog/*.json) reach the app with their Markdown `body` already turned into `html`, code
@@ -16,7 +16,7 @@ const blogPosts = {
   transform(code, id) {
     if (!/\/src\/content\/blog\/[^/]+\.json$/.test(id)) return
     const { body, ...post } = JSON.parse(code)
-    return { code: JSON.stringify({ ...post, html: perLang(body, renderMarkdown), minutes: perLang(body, readingMinutes) }), map: null }
+    return { code: JSON.stringify({ ...post, html: perLang(body, (md, lang) => renderMarkdown(md, lang)), minutes: perLang(body, readingMinutes) }), map: null }
   },
 }
 

@@ -25,3 +25,22 @@ test('estimates a minimum of one minute and rounds longer reading times', () => 
   assert.equal(readingMinutes(Array(300).fill('word')), 2)
   assert.equal(readingMinutes(Array(500).fill('word').join(' ')), 3)
 })
+
+const video = ['```youtube', 'id: aqz-KE-bpKQ', 'title: Drupal & "AI": a demo', 'image: /blog/localai.webp', '```']
+
+test('turns a youtube block into a preview that loads nothing from YouTube', () => {
+  const html = renderMarkdown(video)
+  assert.match(html, /href="https:\/\/www\.youtube\.com\/watch\?v=aqz-KE-bpKQ"/)
+  assert.match(html, /data-title="Drupal &amp; &quot;AI&quot;: a demo"/)
+  assert.match(html, /Play video: Drupal/)
+  assert.match(renderMarkdown(video, 'es'), /Reproducir video: Drupal/)
+  assert.doesNotMatch(html, /<iframe|<script|src="(?!\/blog\/)/)
+})
+
+test('rejects youtube blocks with a bad ID, no title or an image from another site', () => {
+  const without = (key, line) => video.map((l) => (l.startsWith(key) ? line : l))
+  assert.throws(() => renderMarkdown(without('id', 'id: https://youtu.be/aqz-KE-bpKQ')), /11-character ID/)
+  assert.throws(() => renderMarkdown(without('title', '')), /"title" is missing/)
+  assert.throws(() => renderMarkdown(without('image', 'image: https://i.ytimg.com/vi/x/hq.jpg')), /file on this site/)
+  assert.throws(() => renderMarkdown(without('image', 'image: //i.ytimg.com/vi/x/hq.jpg')), /file on this site/)
+})

@@ -98,6 +98,11 @@ const en = {
     readOn: (site) => `Read on ${site}`,
     inLang: (lang) => (lang === 'es' ? '(in Spanish)' : ''),
   },
+  // YouTube videos in posts (scripts/markdown.js).
+  video: {
+    play: (title) => `Play video: ${title}`,
+    note: 'Playing this video loads it from YouTube, which may store data in your browser.',
+  },
   terminal: {
     title: 'Prefer the command line?',
     sub: 'Me too. Try a few commands.',
@@ -244,6 +249,10 @@ const es = {
     allPublications: (n) => `Ver las ${n} publicaciones`,
     readOn: (site) => `Leer en ${site}`,
     inLang: (lang) => (lang === 'en' ? '(en inglés)' : ''),
+  },
+  video: {
+    play: (title) => `Reproducir video: ${title}`,
+    note: 'Al reproducir este video se carga desde YouTube, que puede guardar datos en tu navegador.',
   },
   terminal: {
     title: '¿Prefieres la línea de comandos?',

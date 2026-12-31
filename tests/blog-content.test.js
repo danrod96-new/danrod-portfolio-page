@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
+import { privacy } from '../src/content/privacy.js'
 
 const blogDir = new URL('../src/content/blog/', import.meta.url)
 const files = readdirSync(blogDir).filter((file) => file.endsWith('.json'))
@@ -30,5 +31,13 @@ test('published blog posts provide titles, summaries and bodies in both language
     assert.ok(Array.isArray(post.body.en), `${file}: English body must be a Markdown line array`)
     assert.ok(Array.isArray(post.body.es), `${file}: Spanish body must be a Markdown line array`)
     assert.ok(Array.isArray(post.tags), `${file}: tags must be an array`)
+  }
+})
+
+test('the privacy policy mentions YouTube once a published post has a video', () => {
+  const withVideo = posts.filter(({ post }) => !post.draft && /```youtube/.test(JSON.stringify(post.body)))
+  if (!withVideo.length) return
+  for (const language of languages) {
+    assert.match([privacy.body[language]].flat().join('\n'), /YouTube/, `${withVideo[0].file} has a video: add YouTube to the ${language} privacy policy`)
   }
 })
