@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import FadeCard from './FadeCard.jsx'
 import { useLang } from '../lang.js'
 
 const shots = Object.fromEntries(
@@ -162,7 +163,7 @@ export default function ProjectGrid({ items, activeTag }) {
 
   const card = (pr, i) => {
     return (
-      <div className="project-cell" key={pr.url || pr.repo} onMouseMove={tilt} onMouseLeave={untilt}>
+      <FadeCard className="project-cell" key={pr.url || pr.repo} index={i} onMouseMove={tilt} onMouseLeave={untilt}>
         <button
           className={`project card project--${pr.category} ${pr.post ? 'project--has-post' : ''}`}
           onClick={(e) => open(e, pr)}
@@ -191,7 +192,7 @@ export default function ProjectGrid({ items, activeTag }) {
             {t.work.readPost} <span aria-hidden="true">→</span>
           </a>
         )}
-      </div>
+      </FadeCard>
     )
   }
 

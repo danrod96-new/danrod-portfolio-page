@@ -9,8 +9,9 @@ export function useReveal(threshold = 0.15) {
     const el = ref.current
     if (!el) return
     const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
+      (entries) => {
+        // Fast scrolling can deliver several entries at once, oldest first, so check them all.
+        if (entries.some((entry) => entry.isIntersecting)) {
           setVisible(true)
           io.disconnect()
         }

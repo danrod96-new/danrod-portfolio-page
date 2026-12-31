@@ -1,5 +1,6 @@
 import { formatDate, posts } from '../blog.js'
 import { publications } from '../data.js'
+import FadeCard from './FadeCard.jsx'
 import Reveal from './Reveal.jsx'
 import { useLang } from '../lang.js'
 
@@ -20,8 +21,8 @@ export function PostCards({ limit }) {
 
   return (
     <div className="grid">
-      {posts.slice(0, limit).map((post) => (
-        <a key={post.slug} className="post-card card" href={path(`/blog/${post.slug}/`)}>
+      {posts.slice(0, limit).map((post, i) => (
+        <FadeCard as="a" key={post.slug} index={i} className="post-card card" href={path(`/blog/${post.slug}/`)}>
           {post.image && <img className="cover" src={post.image.src} alt={p(post.image.alt)} loading="lazy" />}
           <PostMeta post={post} />
           <span className="post-card__title">{p(post.title)}</span>
@@ -32,7 +33,7 @@ export function PostCards({ limit }) {
             ))}
           </span>
           <span className="post-card__more mono">{t.blog.read} →</span>
-        </a>
+        </FadeCard>
       ))}
       {posts.length === 0 && <p className="empty">{t.blog.empty}</p>}
     </div>
@@ -52,8 +53,8 @@ export function Publications({ limit }) {
       <h3 id="publications-title">{t.blog.elsewhere}</h3>
       <p className="section__sub">{t.blog.elsewhereSub}</p>
       <div className="grid">
-        {shown.map((pub) => (
-          <a key={pub.url} className="post-card card" href={pub.url} target="_blank" rel="noreferrer">
+        {shown.map((pub, i) => (
+          <FadeCard as="a" key={pub.url} index={i} className="post-card card" href={pub.url} target="_blank" rel="noreferrer">
             {pub.image && <img className="cover" src={pub.image.src} alt={p(pub.image.alt)} loading="lazy" />}
             <p className="post-meta mono muted">
               <time dateTime={pub.date}>{formatDate(pub.date, lang)}</time> · {pub.site}
@@ -70,7 +71,7 @@ export function Publications({ limit }) {
             <span className="post-card__more mono">
               {t.blog.readOn(pub.site)} ↗<span className="sr-only"> {t.newTab}</span>
             </span>
-          </a>
+          </FadeCard>
         ))}
       </div>
       {shown.length < publications.length && (

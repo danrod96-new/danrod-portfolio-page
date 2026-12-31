@@ -158,6 +158,25 @@ h3 {
   opacity: 1;
   transform: none;
 }
+/* Cards in a grid (FadeCard.jsx). Only the animation moves them, leaving `transform` free for hover and tilt. */
+.fade-card {
+  opacity: 0;
+}
+.fade-card.is-visible {
+  opacity: 1;
+  animation: card-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@media print {
+  .fade-card {
+    opacity: 1;
+  }
+}
 
 /* ---------- buttons, chips, tags, cards ---------- */
 .btn {
@@ -863,7 +882,7 @@ h3 {
   perspective: 1200px;
 }
 /* The cell holds the card button and, for projects with a write-up, a link laid over the card's bottom edge (a link
-   can't go inside a button). It tilts and pops in as one, so the link moves with the card. */
+   can't go inside a button). It tilts and fades in as one, so the link moves with the card. */
 .project-cell {
   --rx: 0deg;
   --ry: 0deg;
@@ -873,7 +892,6 @@ h3 {
   display: flex;
   transform: rotateX(var(--rx)) rotateY(var(--ry));
   transition: transform 0.2s ease-out;
-  animation: pop 0.45s ease both;
 }
 .project {
   flex: 1;
@@ -1675,6 +1693,11 @@ h3 {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+  .fade-card,
+  .fade-card.is-visible {
+    opacity: 1;
+    animation: none;
   }
   .project-cell {
     transform: none !important;
