@@ -1129,6 +1129,101 @@ export const publications = [
     },
   },
   {
+    title: 'Navigating the Digital Era: Overcoming Legacy Systems with Drupal',
+    url: 'https://optasy.com/blog/navigating-digital-era-overcoming-legacy-systems-drupal',
+    site: 'OPTASY',
+    date: '2023-11-26',
+    lang: 'en',
+    summary: {
+      en: 'What counts as a legacy system, the scaling, security and compatibility problems they cause for government websites, and how Drupal can replace them.',
+      es: 'Qué es un sistema heredado, los problemas de escalabilidad, seguridad y compatibilidad que causa en los sitios de gobierno, y cómo Drupal puede reemplazarlo.',
+    },
+    tags: ['Drupal', 'Migration', 'Security'],
+    image: {
+      src: '/blog/drupal-legacy-systems.webp',
+      alt: {
+        en: 'The Drupal logo on a white 3D tile with rounded corners, floating over a blue background',
+        es: 'El logo de Drupal en una pieza blanca 3D de esquinas redondeadas que flota sobre un fondo azul',
+      },
+    },
+  },
+  {
+    title: 'How SEO Helps Your Website Grow',
+    url: 'https://optasy.com/blog/how-seo-helps-your-website-grow',
+    site: 'OPTASY',
+    date: '2023-02-14',
+    lang: 'en',
+    summary: {
+      en: 'An introduction to search engine optimization: what it does for a website, plus the basics of keyword research, content optimization and link building.',
+      es: 'Una introducción a la optimización para buscadores: qué aporta a un sitio web y las bases de la investigación de palabras clave, la optimización de contenido y la creación de enlaces.',
+    },
+    tags: ['SEO'],
+    image: {
+      src: '/blog/seo-website-growth.webp',
+      alt: {
+        en: 'Three wooden letter tiles stacked on a table, spelling “SEO”',
+        es: 'Tres fichas de madera con letras, apiladas sobre una mesa, que forman la palabra “SEO”',
+      },
+    },
+  },
+  {
+    title: 'Why Do You Need Drupal Website Maintenance?',
+    url: 'https://optasy.com/blog/why-do-you-need-drupal-website-maintenance',
+    site: 'OPTASY',
+    date: '2022-08-09',
+    lang: 'en',
+    summary: {
+      en: 'Why Drupal sites need regular maintenance: security updates, bug fixes, new features and SEO, and the signs that a site is overdue for it.',
+      es: 'Por qué los sitios Drupal necesitan mantenimiento periódico: actualizaciones de seguridad, corrección de errores, funciones nuevas y SEO, y las señales de que un sitio ya lo necesita.',
+    },
+    tags: ['Drupal', 'Security', 'SEO'],
+    image: {
+      src: '/blog/drupal-maintenance.webp',
+      alt: {
+        en: 'A hand using a small screwdriver on the exposed circuit board of an electronic device',
+        es: 'Una mano usa un destornillador pequeño en la placa de circuitos expuesta de un aparato electrónico',
+      },
+    },
+  },
+  {
+    title: 'How to Migrate to Drupal 9',
+    url: 'https://optasy.com/blog/how-migrate-drupal-9',
+    site: 'OPTASY',
+    date: '2022-07-07',
+    lang: 'en',
+    summary: {
+      en: 'Preparing a Drupal 8 site for Drupal 9: updating core and contributed modules, removing deprecated code, and tools such as Upgrade Status and Upgrade Rector.',
+      es: 'Cómo preparar un sitio Drupal 8 para Drupal 9: actualizar el core y los módulos contribuidos, quitar código obsoleto y usar herramientas como Upgrade Status y Upgrade Rector.',
+    },
+    tags: ['Drupal', 'Migration'],
+    image: {
+      src: '/blog/migrate-drupal-9.webp',
+      alt: {
+        en: 'Pink birds flying in a V formation across a pale sky',
+        es: 'Aves rosadas que vuelan en formación de V por un cielo claro',
+      },
+    },
+  },
+  {
+    title: 'Drupal 10 New Features and How to Prepare Your Migration',
+    url: 'https://optasy.com/blog/drupal-10-new-features-and-how-prepare-your-migration',
+    site: 'OPTASY',
+    date: '2022-05-25',
+    lang: 'en',
+    summary: {
+      en: 'A look ahead at Drupal 10, written before its release: Symfony 6, CKEditor 5, the end of jQuery UI in core, platform requirements and how to get a site ready.',
+      es: 'Un adelanto de Drupal 10, escrito antes de su lanzamiento: Symfony 6, CKEditor 5, la salida de jQuery UI del core, los requisitos de plataforma y cómo preparar un sitio.',
+    },
+    tags: ['Drupal', 'Migration', 'PHP'],
+    image: {
+      src: '/blog/drupal-10-migration.webp',
+      alt: {
+        en: 'The Drupal logo in shiny gold on a black background',
+        es: 'El logo de Drupal en dorado brillante sobre un fondo negro',
+      },
+    },
+  },
+  {
     title: 'Advanced Drupal Troubleshooting Techniques',
     url: 'https://optasy.com/blog/advanced-drupal-troubleshooting-techniques',
     site: 'OPTASY',
