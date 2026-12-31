@@ -14,6 +14,13 @@
     "en": "What my Galois Fields toolbox does, what changed in the 2.x rewrite, and how to install it from ATOMS or build it from source.",
     "es": "Qué hace mi toolbox Galois Fields, qué cambió con la reescritura 2.x y cómo instalarlo desde ATOMS o compilarlo desde el código fuente."
   },
+  "image": {
+    "src": "/blog/galois-fields.webp",
+    "alt": {
+      "en": "Scilab console running galois-fields: it computes the inverses of the non-zero elements of GF(7) as 1, 4, 5, 2, 3 and 6, catches a division-by-zero error, and subtracts two polynomials over GF(3) to get 1 + 2x + 2x²",
+      "es": "Consola de Scilab ejecutando galois-fields: calcula los inversos de los elementos no nulos de GF(7), que son 1, 4, 5, 2, 3 y 6, captura un error de división por cero y resta dos polinomios sobre GF(3) para obtener 1 + 2x + 2x²"
+    }
+  },
   "body": {
     "en": [
       "**Galois Fields** is a Scilab toolbox for arithmetic in finite fields, GF(p) and GF(pⁿ), and on polynomials over GF(p). I wrote the first version at the Universidad Industrial de Santander (UIS), and this year I rewrote it for current versions of Scilab. Version 2.1.1 is out now.",

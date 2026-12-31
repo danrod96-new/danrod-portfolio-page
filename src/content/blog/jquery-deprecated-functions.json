@@ -14,6 +14,13 @@
     "en": "Drupal 11 ships jQuery 4, which removed helpers like $.trim, $.isFunction and $.isArray that many modules, themes and libraries still call. I wrote and maintain a small module that brings them back, so a site can upgrade now and fix that code later. What it restores, how it works and how it got to 1.0.5.",
     "es": "Drupal 11 trae jQuery 4, que eliminó funciones como $.trim, $.isFunction y $.isArray que muchos módulos, temas y librerías todavía usan. Escribí y mantengo un módulo pequeño que las devuelve, para que un sitio pueda actualizarse ya y corregir ese código después. Qué recupera, cómo funciona y cómo llegó a la 1.0.5."
   },
+  "image": {
+    "src": "/blog/jquery-deprecated.webp",
+    "alt": {
+      "en": "jQuery Deprecated Functions logo: the jQuery wordmark with the word “Deprecated” on a paper texture",
+      "es": "Logo de jQuery Deprecated Functions: el logotipo de jQuery con la palabra “Deprecated” sobre textura de papel"
+    }
+  },
   "body": {
     "en": [
       "**[jQuery Deprecated Functions](https://www.drupal.org/project/jquery_deprecated_functions)** is a small Drupal module I created in May 2025 and still maintain on my own, with the support of OPTASY, where I work. It puts back the jQuery functions that jQuery 4 removed, so code that still calls them keeps working on Drupal 11. Today more than 4,100 sites report using it.",

@@ -19,9 +19,18 @@
     "en": "I’ve released the first beta of a Drupal module that connects the AI module to LocalAI, so prompts, files and replies stay on a server you control. What it does, how it works and how to set it up.",
     "es": "Publiqué la primera beta de un módulo de Drupal que conecta el módulo AI con LocalAI, para que los prompts, los archivos y las respuestas se queden en un servidor que tú controlas. Qué hace, cómo funciona y cómo configurarlo."
   },
+  "image": {
+    "src": "/blog/localai.webp",
+    "alt": {
+      "en": "LocalAI Provider artwork: a turquoise llama in pixelated glasses leaping forward, its body breaking into streaks of coloured light on a dark purple background",
+      "es": "Ilustración de LocalAI Provider: una llama turquesa con gafas pixeladas salta hacia adelante mientras su cuerpo se deshace en destellos de colores sobre un fondo morado oscuro"
+    }
+  },
   "body": {
     "en": [
       "I’ve just released the first beta of **[LocalAI Provider](https://www.drupal.org/project/ai_provider_localai)**, a Drupal module that connects the [AI module](https://www.drupal.org/project/ai) to [LocalAI](https://localai.io/), a free and open source server that runs AI models on your own hardware. Prompts, files and replies go to that server instead of a cloud service.",
+      "",
+      "![LocalAI Provider artwork: a turquoise llama in pixelated glasses leaping forward, its body breaking into streaks of coloured light on a dark purple background](/blog/localai.webp)",
       "",
       "## Why run AI locally",
       "",
@@ -98,6 +107,8 @@
     ],
     "es": [
       "Acabo de publicar la primera beta de **[LocalAI Provider](https://www.drupal.org/project/ai_provider_localai)**, un módulo de Drupal que conecta el [módulo AI](https://www.drupal.org/project/ai) con [LocalAI](https://localai.io/), un servidor gratuito y de código abierto que ejecuta modelos de IA en tu propio hardware. Los prompts, los archivos y las respuestas van a ese servidor y no a un servicio en la nube.",
+      "",
+      "![Ilustración de LocalAI Provider: una llama turquesa con gafas pixeladas salta hacia adelante mientras su cuerpo se deshace en destellos de colores sobre un fondo morado oscuro](/blog/localai.webp)",
       "",
       "## Por qué usar IA local",
       "",

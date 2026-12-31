@@ -22,6 +22,7 @@ export function PostCards({ limit }) {
     <div className="grid">
       {posts.slice(0, limit).map((post) => (
         <a key={post.slug} className="post-card card" href={path(`/blog/${post.slug}/`)}>
+          {post.image && <img className="cover" src={post.image.src} alt={p(post.image.alt)} loading="lazy" />}
           <PostMeta post={post} />
           <span className="post-card__title">{p(post.title)}</span>
           <span className="post-card__summary">{p(post.summary)}</span>

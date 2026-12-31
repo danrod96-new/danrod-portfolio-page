@@ -14,6 +14,13 @@
     "en": "How I moved a two-domain directory for appearance attorneys from Drupal 7 to Drupal 11 with Drupal’s standard core and contrib migration modules, and what it took to finish the job.",
     "es": "Cómo pasé de Drupal 7 a Drupal 11 un directorio de abogados de comparecencia con dos dominios, usando los módulos de migración estándar de Drupal, del núcleo y contribuidos, y qué hizo falta para terminar el trabajo."
   },
+  "image": {
+    "src": "/blog/courthouseregular.webp",
+    "alt": {
+      "en": "Court House Regular home page: the courthouse logo and the tagline “Appearances Are Everything In This Business!”, a grey menu bar, registration and log-in links, and a box inviting visitors to find appearance attorneys and local counsel",
+      "es": "Página de inicio de Court House Regular: el logo del juzgado y el lema “Appearances Are Everything In This Business!”, una barra de menú gris, enlaces de registro e inicio de sesión y un recuadro que invita a buscar abogados de comparecencia y asesores locales"
+    }
+  },
   "body": {
     "en": [
       "[Court House Regular](https://www.courthouseregular.com) connects attorneys for **court appearance coverage**: law firms post appearance assignments at specific courthouses, and local appearance attorneys pick them up. Its tagline sums up the business: *“Appearances Are Everything In This Business!”*",

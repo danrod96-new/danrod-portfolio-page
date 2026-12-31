@@ -54,6 +54,8 @@ language (`/blog/<slug>/og.png`, `/es/blog/<slug>/og.png`) with its title, tags,
   [highlight.js](https://highlightjs.org/) supports). This happens while building ([`scripts/markdown.js`](scripts/markdown.js)),
   so no highlighter is sent to visitors; the colours are the `--code-*` tokens in `src/index.css`.
 - Images go in `public/blog/` and use `![What the image shows](/blog/picture.webp)`; the text in brackets is the alt text, so always fill it in.
+- Optional `"image": { "src": "/blog/picture.webp", "alt": { "en": "…", "es": "…" } }` shows a picture at the top of the post's card.
+  It isn't added to the post itself; put it in `body` too if you want it there.
 - `"draft": true` shows the post in `npm run dev` only, not on the live site.
 - Optional `"author": "Jane Doe"` credits someone else; without it the author is `profile.name` from `src/data.js`
   (Daniel Rodriguez). The author appears under the post title, in the page's metadata and the RSS feed, and on the

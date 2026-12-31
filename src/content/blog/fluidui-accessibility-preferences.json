@@ -14,6 +14,13 @@
     "en": "A Drupal module I maintain that adds an accessibility preferences panel: visitors change text size, line spacing, contrast and more, and the site remembers it. What it does, how it works and how to set it up.",
     "es": "Un módulo de Drupal que mantengo y que agrega un panel de preferencias de accesibilidad: los visitantes cambian el tamaño del texto, el interlineado, el contraste y más, y el sitio lo recuerda. Qué hace, cómo funciona y cómo configurarlo."
   },
+  "image": {
+    "src": "/blog/fluidui.webp",
+    "alt": {
+      "en": "Fluidproject UI Options logo: a white wheelchair accessibility symbol on a yellow background",
+      "es": "Logo de Fluidproject UI Options: el símbolo blanco de accesibilidad en silla de ruedas sobre fondo amarillo"
+    }
+  },
   "body": {
     "en": [
       "**[Fluidproject UI Options](https://www.drupal.org/project/fluidui)** brings the [Infusion](https://fluidproject.org/infusion) preferences framework from the Fluid Project to Drupal. It adds a **“+ show display preferences”** tab to the top of every page. Visitors open it and adjust the site to how they read best: bigger text, more space between lines, a high-contrast theme, a different font, a table of contents. The site remembers their choices on their next visit.",

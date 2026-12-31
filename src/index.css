@@ -1444,6 +1444,10 @@ h3 {
   box-shadow: var(--shadow);
   transform: translateY(-3px);
 }
+/* Crop post images mostly from the bottom, so the subject's head stays in view. */
+.post-card .cover {
+  object-position: center 20%;
+}
 .post-card__title {
   font-size: 1.2rem;
   font-weight: 700;

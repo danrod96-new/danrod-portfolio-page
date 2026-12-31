@@ -14,6 +14,13 @@
     "en": "My Drupal module that adds an AI block to the Gutenberg editor: ask your AI provider a question and the answer lands in your content. What it does, how it works and how to set it up.",
     "es": "Mi módulo de Drupal que agrega un bloque de IA al editor Gutenberg: haz una pregunta a tu proveedor de IA y la respuesta aparece en tu contenido. Qué hace, cómo funciona y cómo configurarlo."
   },
+  "image": {
+    "src": "/blog/gutenberg-ai-tools.webp",
+    "alt": {
+      "en": "Gutenberg AI Tools logo: an ornate black “G” tile joined to a circuit-board chip marked “AI”",
+      "es": "Logo de Gutenberg AI Tools: una “G” negra ornamentada unida a un chip de circuito con las letras “AI”"
+    }
+  },
   "body": {
     "en": [
       "**[Gutenberg AI Tools](https://www.drupal.org/project/gutenberg_ai_tools)** is a Drupal module I created in 2024. It adds an **AI Block** to the [Gutenberg editor](https://www.drupal.org/project/gutenberg): editors type a question in the block, and the answer from their AI provider is added to the page, without copying and pasting between browser tabs.",
