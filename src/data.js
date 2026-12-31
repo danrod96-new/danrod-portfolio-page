@@ -1110,6 +1110,25 @@ export const publications = [
     },
   },
   {
+    title: 'Key Steps to Migrating from WebSphere to Drupal10',
+    url: 'https://optasy.com/blog/key-steps-migrating-websphere-drupal10',
+    site: 'OPTASY',
+    date: '2023-05-24',
+    lang: 'en',
+    summary: {
+      en: 'Six steps for moving a site from WebSphere to Drupal 10: planning, mapping and importing content, theming, replacing custom features with modules, training and testing, and launch.',
+      es: 'Seis pasos para llevar un sitio de WebSphere a Drupal 10: planificación, mapeo e importación del contenido, diseño del tema, reemplazo de funciones a medida con módulos, capacitación y pruebas, y lanzamiento.',
+    },
+    tags: ['Drupal', 'Migration', 'WebSphere'],
+    image: {
+      src: '/blog/websphere-to-drupal.webp',
+      alt: {
+        en: 'Drupal logo: a white drop with a smiling face inside a blue circle',
+        es: 'Logo de Drupal: una gota blanca con cara sonriente dentro de un círculo azul',
+      },
+    },
+  },
+  {
     title: 'Advanced Drupal Troubleshooting Techniques',
     url: 'https://optasy.com/blog/advanced-drupal-troubleshooting-techniques',
     site: 'OPTASY',
