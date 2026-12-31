@@ -14,13 +14,13 @@ export function PostMeta({ post, showAuthor = false }) {
   )
 }
 
-// Every post as a card, newest first: the home page's Blog section and the /blog/ page (BlogIndex.jsx).
-export function PostCards() {
+// Posts as cards, newest first: the latest `limit` in the home page's Blog section, all on /blog/ (BlogIndex.jsx).
+export function PostCards({ limit }) {
   const { t, p, tag, path } = useLang()
 
   return (
     <div className="grid">
-      {posts.map((post) => (
+      {posts.slice(0, limit).map((post) => (
         <a key={post.slug} className="post-card card" href={path(`/blog/${post.slug}/`)}>
           <PostMeta post={post} />
           <span className="post-card__title">{p(post.title)}</span>
@@ -92,7 +92,7 @@ export default function Blog() {
           {/* scripts/prerender.js writes feed.xml at build time, so this link only works on a built site. */}
           <a className="blog__feed mono" href="/feed.xml">{t.blog.feed}</a>
         </Reveal>
-        <PostCards />
+        <PostCards limit={3} />
         <a className="blog__all mono" href={path('/blog/')}>{t.blog.all} →</a>
         <Publications limit={3} />
       </div>

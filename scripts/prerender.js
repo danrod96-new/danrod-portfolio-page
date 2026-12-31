@@ -1,9 +1,10 @@
 // Runs after `vite build` (see the build script in package.json). The app is a single page, but search
 // engines need a real HTML file per address, so this writes one for each page in each language:
-//   dist/index.html, dist/blog/index.html, dist/blog/<slug>/index.html, dist/privacy/index.html (English)
+//   dist/index.html, dist/blog/index.html, dist/blog/<slug>/index.html, dist/contributions/index.html,
+//   dist/client-sites/index.html, dist/privacy/index.html (English)
 //   dist/es/index.html, dist/es/blog/index.html, dist/es/blog/<slug>/index.html, ...           (Spanish, see src/paths.js)
 // Each is the built index.html with the page's own language, title, description, link-preview tags, canonical URL
-// and hreflang links to the other language. The home page and /blog/ get the app's own HTML (src/entry-server.jsx,
+// and hreflang links to the other language. The home page, /blog/, /contributions/ and /client-sites/ get the app's own HTML (src/entry-server.jsx,
 // built into dist-ssr/), which the app takes over in the browser. Posts and the privacy policy get their text in <div id="root">
 // so it can be read without JavaScript; the app then loads as usual and replaces it. Each post gets its own
 // preview image (scripts/og-image.js). It also writes dist/sitemap.xml with every page and dist/feed.xml.
@@ -110,7 +111,7 @@ const posts = readdirSync(blogDir)
 for (const lang of languages) {
   const t = strings[lang]
 
-  // Home page and /blog/: rendered by the app itself, marked data-ssr so src/main.jsx takes over this HTML.
+  // Home page, /blog/, /contributions/ and /client-sites/: rendered by the app itself, marked data-ssr so src/main.jsx takes over this HTML.
   writePage({ lang, path: '/', title: t.meta.title, description: t.meta.description, type: 'website', body: renderPage(lang, '/'), ssr: true })
   writePage({
     lang,
@@ -133,6 +134,19 @@ for (const lang of languages) {
       breadcrumbs(lang, [[t.blog.title, '/blog/']]),
     ],
   })
+
+  for (const [path, { title, description }] of [['/contributions/', t.contributions], ['/client-sites/', t.clientSites]]) {
+    writePage({
+      lang,
+      path,
+      title: `${title} · ${profile.name}`,
+      description,
+      type: 'website',
+      body: renderPage(lang, path),
+      ssr: true,
+      jsonLd: breadcrumbs(lang, [[title, path]]),
+    })
+  }
 
   for (const post of posts) {
     const title = inLang(post.title, lang)
@@ -218,6 +232,8 @@ for (const lang of languages) {
 const pages = [
   { path: '/' },
   { path: '/blog/', lastmod: posts.map((post) => post.updated ?? post.date).sort().at(-1) },
+  { path: '/contributions/' },
+  { path: '/client-sites/' },
   { path: '/privacy/', lastmod: privacy.updated },
   ...posts.map((post) => ({ path: `/blog/${post.slug}/`, lastmod: post.updated ?? post.date })),
 ]
@@ -267,5 +283,5 @@ writeFileSync(
 )
 
 console.log(
-  `prerender: home, blog, privacy policy and ${posts.length} post(s) with preview images in ${languages.join(' and ')}; sitemap.xml and feed.xml written to dist/`,
+  `prerender: home, blog, contributions, client sites, privacy policy and ${posts.length} post(s) with preview images in ${languages.join(' and ')}; sitemap.xml and feed.xml written to dist/`,
 )

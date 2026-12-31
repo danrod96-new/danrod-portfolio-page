@@ -16,7 +16,7 @@ function buildCommands(t, p) {
     blog: () => posts.map((post) => `${post.date}  ${p(post.title)}`),
     contact: () => [`${t.terminal.form.padEnd(10)}${t.terminal.formHint}`, `github:   ${profile.links.github}`, `drupal:   ${profile.links.drupal}`, `linkedin: ${profile.links.linkedin}`],
     'uname -a': () => [t.terminal.uname],
-    ls: () => ['about  experience  work  skills  blog  contact'],
+    ls: () => ['about  experience  work  modules  skills  blog  contact'],
     sudo: () => [t.terminal.sudo],
     'rm -rf /': () => [t.terminal.rm],
   }

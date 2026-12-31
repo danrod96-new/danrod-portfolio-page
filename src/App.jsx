@@ -3,6 +3,8 @@ import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
 import Projects from './components/Projects.jsx'
+import Contributions from './components/Contributions.jsx'
+import ProjectIndex from './components/ProjectIndex.jsx'
 import Skills from './components/Skills.jsx'
 import Blog from './components/Blog.jsx'
 import BlogPost from './components/BlogPost.jsx'
@@ -23,11 +25,21 @@ export default function App({ pathname: fullPath = window.location.pathname }) {
   const [theme, setTheme] = useState(initialTheme)
   const [tag, setTag] = useState(null)
   const hash = useHash()
-  // Posts live at /blog/<slug>/ and the policy at /privacy/, in Spanish under /es/ (src/paths.js). Each has its own
+  // Posts live at /blog/<slug>/, the modules at /contributions/, client sites at /client-sites/ and the policy at /privacy/, in Spanish under /es/ (src/paths.js). Each has its own
   // HTML file in the build (scripts/prerender.js), so moving between pages is a normal page load.
   const pathname = stripLang(fullPath)
   const slug = pathname.match(/^\/blog\/([^/]+)\/?$/)?.[1]
-  const page = slug ? 'post' : /^\/blog\/?$/.test(pathname) ? 'blog' : /^\/privacy\/?$/.test(pathname) ? 'privacy' : 'home'
+  const page = slug
+    ? 'post'
+    : /^\/blog\/?$/.test(pathname)
+      ? 'blog'
+      : /^\/contributions\/?$/.test(pathname)
+        ? 'contributions'
+        : /^\/client-sites\/?$/.test(pathname)
+          ? 'client-sites'
+          : /^\/privacy\/?$/.test(pathname)
+            ? 'privacy'
+            : 'home'
 
   // Arriving at /#contact (or any section) from another page: scroll there once the sections have rendered.
   useEffect(() => {
@@ -56,6 +68,10 @@ export default function App({ pathname: fullPath = window.location.pathname }) {
         <BlogPost slug={decodeURIComponent(slug)} />
       ) : page === 'blog' ? (
         <BlogIndex />
+      ) : page === 'contributions' ? (
+        <ProjectIndex category="contrib" text="contributions" />
+      ) : page === 'client-sites' ? (
+        <ProjectIndex category="client" text="clientSites" />
       ) : page === 'privacy' ? (
         <Privacy />
       ) : (
@@ -64,6 +80,7 @@ export default function App({ pathname: fullPath = window.location.pathname }) {
           <main>
             <About />
             <Projects tag={tag} onClearTag={() => setTag(null)} />
+            <Contributions />
             <Skills onPick={pickSkill} />
             <Blog />
             <Terminal />

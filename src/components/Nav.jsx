@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { languages, useLang } from '../lang.js'
 import Flag from './Flag.jsx'
 
-const sections = ['about', 'work', 'skills', 'blog', 'contact']
+const sections = ['about', 'work', 'contributions', 'skills', 'blog', 'contact']
 // public/Daniel-Rodriguez-Resume.pdf: the CV without the address, phone numbers and email.
 const resume = `${import.meta.env.BASE_URL}Daniel-Rodriguez-Resume.pdf`
 
@@ -52,8 +52,10 @@ export default function Nav({ theme, onToggleTheme, page }) {
   const nextTheme = theme === 'dark' ? 'light' : 'dark'
   // Section links point back to the home page from a post or the privacy page.
   const home = page === 'home' ? '' : path('/')
-  // The section in view on the home page, or Blog on a post or the blog index.
-  const current = (id) => (page === 'home' && active === id) || ((page === 'post' || page === 'blog') && id === 'blog')
+  // The section in view on the home page, Blog on a post or the blog index, Modules on /contributions/,
+  // or Work on /client-sites/.
+  const current = (id) =>
+    (page === 'home' && active === id) || page === id || (page === 'post' && id === 'blog') || (page === 'client-sites' && id === 'work')
 
   return (
     <nav className={`nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`} aria-label="Main">

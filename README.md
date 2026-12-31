@@ -19,7 +19,7 @@ Give every project with a `shot` or `cover` image an `alt: { en, es }` that desc
 
 ### Languages
 
-Every page exists in English at the root and in Spanish under `/es/` (`/es/`, `/es/blog/<slug>/`, `/es/privacy/`),
+Every page exists in English at the root and in Spanish under `/es/` (`/es/`, `/es/blog/<slug>/`, `/es/contributions/`, `/es/client-sites/`, `/es/privacy/`),
 so search engines index both; each page links to the other language with `hreflang` tags.
 An `/es/` address is always Spanish. Elsewhere the site uses the visitor's saved choice, then their browser language,
 and moves Spanish readers to `/es/`. The EN/ES switch swaps the address without reloading the page.
@@ -69,9 +69,10 @@ language (`/blog/<slug>/og.png`, `/es/blog/<slug>/og.png`) with its title, tags,
 
 - **Hero** — interactive node network (follows the cursor) and a typed role line
 - **About** — summary, education, events, animated stat counters
-- **Work** — filter, search, 3D-tilt cards and a detail modal
+- **Work** — client sites and open source projects: filter, search, 3D-tilt cards and a detail modal (searches and skill filters also find contrib modules). It opens with the first six client sites in `src/data.js` order; “All client sites” opens the full list at `/client-sites/`
+- **Modules** — the first six Drupal.org modules in `src/data.js` order (keep the most used first); “All contributions” opens the full list at `/contributions/`
 - **Skills** — click a skill to filter the work grid
-- **Blog** — post cards; each post opens on its own page (`/blog/<slug>/`)
+- **Blog** — the three latest posts, with all of them at `/blog/`; each post opens on its own page (`/blog/<slug>/`)
 - **Terminal** — a small shell (`help`, `whoami`, `modules`, `blog`, `contact`…)
 - **Contact** — form sent through [Web3Forms](https://web3forms.com) (access key in `src/data.js`), so the pages themselves don’t show an email address
 - **Privacy** — policy page at `/privacy/`, linked from the footer and the contact form; edit [`src/content/privacy.js`](src/content/privacy.js) whenever the site adds or drops a service
@@ -79,7 +80,7 @@ language (`/blog/<slug>/og.png`, `/es/blog/<slug>/og.png`) with its title, tags,
 
 Link previews on social sites and chat apps use `public/og-image.jpg` (1200×630), set in `index.html`; blog posts use
 their own generated image instead.
-`public/robots.txt` points search engines to the sitemap the build generates (home page, resume, privacy policy and posts).
+`public/robots.txt` points search engines to the sitemap the build generates (home page, resume, contributions, client sites, privacy policy and posts).
 `index.html` also has Person structured data (name, job title and profiles in `sameAs`); keep it in step with `profile.links` in `src/data.js`.
 Fonts (Inter and JetBrains Mono) are served from `public/fonts/` rather than Google Fonts; `fonts.css` there is shared with `404.html`.
 `public/favicon.svg` is the browser-tab icon. `apple-touch-icon.png` (180×180, iOS home screen) and `icon-192.png` / `icon-512.png`

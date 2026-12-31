@@ -908,7 +908,8 @@ export const projects = [
   },
 ]
 
-export const categories = ['all', 'contrib', 'client', 'oss']
+// Filter buttons in the Work section; contrib modules have their own section.
+export const categories = ['all', 'client', 'oss']
 
 export const skills = [
   { group: { en: 'Drupal & CMS', es: 'Drupal y CMS' }, items: ['Drupal', 'Commerce', 'Twig', 'Migration', 'Multilingual', 'Search API', 'Webform', 'Gutenberg', 'WordPress', 'WxT'] },

@@ -1,167 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { categories, projects } from '../data.js'
+import ProjectGrid from './ProjectGrid.jsx'
 import Reveal from './Reveal.jsx'
 import { useLang } from '../lang.js'
 
-// Order of the groups in the "All" view.
+// Order of the groups in the "All" view. Contrib modules have their own section (Contributions.jsx), so here they
+// only appear among the results of a search or a skill filter.
 const groupOrder = ['client', 'contrib', 'oss']
-
-const shots = Object.fromEntries(
-  Object.entries(import.meta.glob('../assets/sites/*.webp', { eager: true, import: 'default' })).map(([path, url]) => [
-    path.split('/').pop().replace('.webp', ''),
-    url,
-  ]),
-)
-
-const domain = (url) => url && new URL(url).hostname.replace(/^www\./, '')
-
-// Screenshot inside a small browser frame; client sites without one get a placeholder with the domain.
-// App screenshots (no url) show their window label in the bar instead.
-function BrowserShot({ project, large = false }) {
-  const { t, p } = useLang()
-  const src = shots[project.shot]
-  const label = p(project.window) ?? domain(project.url)
-  return (
-    <span className={`browser ${large ? 'browser--large' : ''}`}>
-      <span className="browser__bar" aria-hidden="true">
-        <i /><i /><i />
-        <span className="browser__url mono">{label}</span>
-      </span>
-      {src ? (
-        <img className="browser__img" src={src} alt={p(project.alt) ?? t.work.shotAlt(label)} loading="lazy" />
-      ) : (
-        <span className="browser__empty mono" aria-hidden="true">{label}</span>
-      )}
-    </span>
-  )
-}
-
-// Artwork such as a module logo, shown without the browser frame.
-function Cover({ project }) {
-  const { t, p } = useLang()
-  return <img className="cover" src={shots[project.cover]} alt={p(project.alt) ?? t.work.coverAlt(project.title)} loading="lazy" />
-}
-
-function tilt(e) {
-  const el = e.currentTarget
-  const r = el.getBoundingClientRect()
-  const x = (e.clientX - r.left) / r.width
-  const y = (e.clientY - r.top) / r.height
-  el.style.setProperty('--rx', `${(0.5 - y) * 8}deg`)
-  el.style.setProperty('--ry', `${(x - 0.5) * 10}deg`)
-  el.style.setProperty('--mx', `${x * 100}%`)
-  el.style.setProperty('--my', `${y * 100}%`)
-}
-
-function untilt(e) {
-  e.currentTarget.style.setProperty('--rx', '0deg')
-  e.currentTarget.style.setProperty('--ry', '0deg')
-}
-
-function ProjectModal({ project, onClose }) {
-  const { t, p, tag, path } = useLang()
-  const panelRef = useRef(null)
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === 'Escape') return onClose()
-      if (e.key !== 'Tab') return
-      // Keep Tab and Shift+Tab cycling inside the popup instead of reaching the page behind it.
-      const items = panelRef.current.querySelectorAll('a[href], button:not(:disabled)')
-      const first = items[0]
-      const last = items[items.length - 1]
-      const inside = panelRef.current.contains(document.activeElement)
-      if (e.shiftKey && (document.activeElement === first || !inside)) {
-        e.preventDefault()
-        last.focus()
-      } else if (!e.shiftKey && (document.activeElement === last || !inside)) {
-        e.preventDefault()
-        first.focus()
-      }
-    }
-    document.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
-    }
-  }, [onClose])
-
-  return (
-    <div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={onClose}>
-      <div className="modal__panel card" ref={panelRef} onClick={(e) => e.stopPropagation()}>
-        <button className="modal__close" onClick={onClose} aria-label={t.work.close} autoFocus>
-          ×
-        </button>
-        <p className="mono muted">
-          {t.work.category[project.category]} · {project.year} · {p(project.role)}
-        </p>
-        {project.cover && (
-          <figure className="modal__shot">
-            <Cover project={project} />
-          </figure>
-        )}
-        {(project.category === 'client' || project.shot) && (
-          <figure className="modal__shot">
-            <BrowserShot project={project} large />
-            {project.shot && project.url && <figcaption className="muted">{t.work.shotCaption}</figcaption>}
-          </figure>
-        )}
-        <h3 id="modal-title">{p(project.title)}</h3>
-        <p className="modal__metric gradient-text">{p(project.metric)}</p>
-        <p>{p(project.description)}</p>
-        <div className="tags">
-          {project.tags.map((tg) => (
-            <span className="tag" key={tg}>{tag(tg)}</span>
-          ))}
-        </div>
-        <div className="modal__links">
-          {project.post && (
-            <a className="btn btn--primary" href={path(`/blog/${project.post}/`)}>
-              {t.work.readPost} <span aria-hidden="true">→</span>
-            </a>
-          )}
-          {project.url && (
-            <a className="btn btn--primary" href={project.url} target="_blank" rel="noreferrer">
-              {project.category === 'contrib' ? t.work.viewDrupal : t.work.visit} <span aria-hidden="true">↗</span>
-              <span className="sr-only">{t.newTab}</span>
-            </a>
-          )}
-          {project.atoms && (
-            <a className="btn btn--primary" href={project.atoms} target="_blank" rel="noreferrer">
-              {t.work.viewAtoms} <span aria-hidden="true">↗</span>
-              <span className="sr-only">{t.newTab}</span>
-            </a>
-          )}
-          {project.repo && (
-            <a className="btn btn--ghost" href={project.repo} target="_blank" rel="noreferrer">
-              {t.work.source} <span aria-hidden="true">↗</span>
-              <span className="sr-only">{t.newTab}</span>
-            </a>
-          )}
-        </div>
-      </div>
-    </div>
-  )
-}
+// How many client sites the unfiltered view shows; the rest are on /client-sites/ and behind the "Client sites" filter.
+const clientLimit = 6
 
 export default function Projects({ tag: activeTag, onClearTag }) {
   const { t, p, tag, path } = useLang()
   const [category, setCategory] = useState('all')
   const [query, setQuery] = useState('')
-  const [selected, setSelected] = useState(null)
-  // The card that opened the popup gets focus back when it closes.
-  const openerRef = useRef(null)
-
-  function open(e, project) {
-    openerRef.current = e.currentTarget
-    setSelected(project)
-  }
-
-  function close() {
-    setSelected(null)
-    openerRef.current?.focus()
-  }
 
   // A skill picked from the Skills section searches across every category. Focus moves to the line naming the
   // filter, so keyboard and screen-reader users land on the results rather than staying back in Skills.
@@ -175,53 +27,25 @@ export default function Projects({ tag: activeTag, onClearTag }) {
   const list = useMemo(() => {
     const q = query.trim().toLowerCase()
     return projects
-      .filter((pr) => category === 'all' || pr.category === category)
+      .filter((pr) => (category === 'all' ? pr.category !== 'contrib' || activeTag || q : pr.category === category))
       .filter((pr) => !activeTag || pr.tags.includes(activeTag))
       .filter((pr) => !q || [p(pr.title), p(pr.description), ...pr.tags, ...pr.tags.map(tag)].join(' ').toLowerCase().includes(q))
   }, [category, query, activeTag, p, tag])
 
+  // Searches and filters always show every match.
+  const limited = category === 'all' && !activeTag && !query.trim()
+  const visible = (c, items) => (limited && c === 'client' ? items.slice(0, clientLimit) : items)
+  const hidden = limited ? Math.max(0, list.filter((pr) => pr.category === 'client').length - clientLimit) : 0
+
   const counts = useMemo(() => {
-    const c = { all: projects.length }
-    for (const pr of projects) c[pr.category] = (c[pr.category] || 0) + 1
+    const c = { all: 0 }
+    for (const pr of projects) {
+      if (pr.category === 'contrib') continue
+      c.all += 1
+      c[pr.category] = (c[pr.category] || 0) + 1
+    }
     return c
   }, [])
-
-  // Each card's ids come from its position in the filtered list, so they stay unique across groups.
-  const card = (pr) => {
-    const i = list.indexOf(pr)
-    return (
-      <div className="project-cell" key={pr.url || pr.repo} onMouseMove={tilt} onMouseLeave={untilt}>
-        <button
-          className={`project card project--${pr.category} ${pr.post ? 'project--has-post' : ''}`}
-          onClick={(e) => open(e, pr)}
-          // Named by the title alone (not the screenshot, metric and tags too), with the summary as its description.
-          aria-labelledby={`project-${i}-title`}
-          aria-describedby={`project-${i}-desc`}
-        >
-          <span className="project__glow" aria-hidden="true" />
-          {pr.cover && <Cover project={pr} />}
-          {(pr.category === 'client' || pr.shot) && <BrowserShot project={pr} />}
-          <span className="project__top">
-            <span className="project__cat mono">{t.work.category[pr.category]}</span>
-            <span className="project__year mono">{pr.year}</span>
-          </span>
-          <span className="project__title" id={`project-${i}-title`}>{p(pr.title)}</span>
-          <span className="project__metric">{p(pr.metric)}</span>
-          <span className="project__desc" id={`project-${i}-desc`}>{p(pr.description)}</span>
-          <span className="tags">
-            {pr.tags.slice(0, 4).map((tg) => (
-              <span className={`tag ${tg === activeTag ? 'is-match' : ''}`} key={tg}>{tag(tg)}</span>
-            ))}
-          </span>
-        </button>
-        {pr.post && (
-          <a className="project__post mono" href={path(`/blog/${pr.post}/`)}>
-            {t.work.readPost} <span aria-hidden="true">→</span>
-          </a>
-        )}
-      </div>
-    )
-  }
 
   return (
     <section className="section" id="work">
@@ -258,7 +82,7 @@ export default function Projects({ tag: activeTag, onClearTag }) {
         )}
 
         {/* Announces how many projects match after each filter or search. */}
-        <p className="sr-only" role="status">{t.work.results(list.length)}</p>
+        <p className="sr-only" role="status">{t.work.results(list.length - hidden)}</p>
 
         {list.length === 0 ? (
           <p className="empty">{t.work.empty}</p>
@@ -272,15 +96,17 @@ export default function Projects({ tag: activeTag, onClearTag }) {
                 <h3 className="work-group__title">
                   {t.work.groups[c]} <span className="work-group__count mono">{items.length}</span>
                 </h3>
-                <div className="grid">{items.map(card)}</div>
+                <ProjectGrid items={visible(c, items)} activeTag={activeTag} />
+                {c === 'client' && hidden > 0 && (
+                  <a className="blog__all mono" href={path('/client-sites/')}>{t.clientSites.all} →</a>
+                )}
               </div>
             )
           })
         ) : (
-          <div className="grid">{list.map(card)}</div>
+          <ProjectGrid items={list} activeTag={activeTag} />
         )}
       </div>
-      {selected && <ProjectModal project={selected} onClose={close} />}
     </section>
   )
 }
