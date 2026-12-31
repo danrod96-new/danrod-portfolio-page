@@ -1091,6 +1091,25 @@ export const publications = [
     },
   },
   {
+    title: '12 Steps to Migrate Your Drupal Website to Another Host',
+    url: 'https://optasy.com/blog/12-steps-migrate-your-drupal-website-another-host',
+    site: 'OPTASY',
+    date: '2023-07-22',
+    lang: 'en',
+    summary: {
+      en: 'Moving a Drupal site to a new host in twelve steps, from backups, files and the database to settings.php, testing, the DNS switch and monitoring afterwards.',
+      es: 'Cómo mover un sitio Drupal a otro hosting en doce pasos, desde las copias de seguridad, los archivos y la base de datos hasta settings.php, las pruebas, el cambio de DNS y el monitoreo posterior.',
+    },
+    tags: ['Drupal', 'Migration'],
+    image: {
+      src: '/blog/drupal-host-migration.webp',
+      alt: {
+        en: 'A dim server room overlaid with line icons of a cloud, a database, a server and devices, joined by lines',
+        es: 'Una sala de servidores con poca luz y, encima, iconos de una nube, una base de datos, un servidor y dispositivos unidos por líneas',
+      },
+    },
+  },
+  {
     title: 'Advanced Drupal Troubleshooting Techniques',
     url: 'https://optasy.com/blog/advanced-drupal-troubleshooting-techniques',
     site: 'OPTASY',
