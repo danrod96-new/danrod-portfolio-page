@@ -987,6 +987,13 @@ export const publications = [
       es: 'Distribuciones y módulos contribuidos de Drupal que ayudan a los sitios de gobierno a cumplir requisitos de accesibilidad, seguridad y normativa.',
     },
     tags: ['Drupal', 'Accessibility', 'Security'],
+    image: {
+      src: '/blog/drupal-government.webp',
+      alt: {
+        en: 'Stone façade of a neoclassical government building with a triangular pediment and tall columns, seen from below',
+        es: 'Fachada de piedra de un edificio gubernamental neoclásico, con frontón triangular y columnas altas, vista desde abajo',
+      },
+    },
   },
   {
     title: 'Migrating from other CMS to Drupal: A Step-by-Step Guide for 2024',
@@ -999,6 +1006,13 @@ export const publications = [
       es: 'Una guía de siete pasos para migrar sitios WordPress o HTML estático a Drupal 10 con los módulos de migración.',
     },
     tags: ['Drupal', 'Migration', 'WordPress'],
+    image: {
+      src: '/blog/migrating-to-drupal.webp',
+      alt: {
+        en: 'An arrow carved into a white concrete wall, pointing to the word “Drupal” in blue',
+        es: 'Una flecha tallada en una pared de concreto blanco que apunta a la palabra “Drupal” en azul',
+      },
+    },
   },
   {
     title: 'Best Drupal Modules for Higher Education Websites',
@@ -1011,6 +1025,13 @@ export const publications = [
       es: 'Módulos de Drupal para universidades, como Group, H5P y Quiz, para cursos y contenido de aprendizaje interactivo.',
     },
     tags: ['Drupal'],
+    image: {
+      src: '/blog/drupal-higher-education.webp',
+      alt: {
+        en: 'Smiling students with backpacks walking out of a campus building',
+        es: 'Estudiantes sonrientes con mochilas salen de un edificio del campus',
+      },
+    },
   },
   {
     title: 'Enhance Drupal Code Quality with GitLab CI',
@@ -1023,6 +1044,13 @@ export const publications = [
       es: 'Cómo añadir la plantilla de GitLab CI de Drupal.org a un módulo contribuido, con Date Timepicker como ejemplo, y leer los resultados de pruebas y linting del pipeline.',
     },
     tags: ['Drupal', 'GitLab CI/CD'],
+    image: {
+      src: '/blog/drupal-gitlab-ci.webp',
+      alt: {
+        en: 'The Drupal logo, a blue drop with a face, next to the GitLab CI/CD logo',
+        es: 'El logo de Drupal, una gota azul con cara, junto al logo de GitLab CI/CD',
+      },
+    },
   },
   {
     title: 'A Summary of AI Tools Available in the Drupal Ecosystem',
@@ -1035,6 +1063,13 @@ export const publications = [
       es: 'Un panorama de las herramientas de IA y sus integraciones con Drupal, como Augmentor AI y AI Interpolator, con una mirada más detallada al módulo OpenAI y sus funciones.',
     },
     tags: ['Drupal', 'AI'],
+    image: {
+      src: '/blog/drupal-ai-tools.webp',
+      alt: {
+        en: 'A web of glowing blue lines of light over a city at night',
+        es: 'Una red de líneas de luz azul brillante sobre una ciudad de noche',
+      },
+    },
   },
   {
     title: '12 Steps to Install Drupal WxT',
@@ -1047,6 +1082,13 @@ export const publications = [
       es: 'Instalación paso a paso de Drupal WxT, la distribución Drupal del Gobierno de Canadá, desde los requisitos y la base de datos con Composer y Drush hasta el tema y las tareas posteriores.',
     },
     tags: ['Drupal', 'WxT'],
+    image: {
+      src: '/blog/drupal-wxt.webp',
+      alt: {
+        en: 'Drupal WxT project home page: the black WxT logo next to an introduction to the distribution, with Learn More and Releases buttons',
+        es: 'Página de inicio del proyecto Drupal WxT: el logo negro de WxT junto a una introducción a la distribución, con los botones Learn More y Releases',
+      },
+    },
   },
   {
     title: 'Advanced Drupal Troubleshooting Techniques',
@@ -1078,6 +1120,13 @@ export const publications = [
       es: 'Cómo instalar PHPUnit con drupal/core-dev y escribir pruebas funcionales, incluido el envío de formularios, para un módulo contribuido de Drupal.',
     },
     tags: ['Drupal', 'PHPUnit', 'QA'],
+    image: {
+      src: '/blog/phpunit-drupal.webp',
+      alt: {
+        en: 'PHPUnit logo: a purple puzzle-like piece joined to the name by a dotted line',
+        es: 'Logo de PHPUnit: una pieza morada, similar a la de un rompecabezas, unida al nombre por una línea punteada',
+      },
+    },
   },
   {
     title: 'Embracing Evolution: Unpacking New Features of Drupal 10.2',
@@ -1090,6 +1139,13 @@ export const publications = [
       es: 'Lo que trajo Drupal 10.2: Single Directory Components, atributos de PHP, limpieza de nombres de archivo, una nueva interfaz de campos y revisiones de medios.',
     },
     tags: ['Drupal'],
+    image: {
+      src: '/blog/drupal-10-2.webp',
+      alt: {
+        en: 'Illustration of a code editor window with a smiling white drop on a blue icon, surrounded by leaves, clouds and gears',
+        es: 'Ilustración de una ventana de editor de código con una gota blanca sonriente en un icono azul, rodeada de hojas, nubes y engranajes',
+      },
+    },
   },
   {
     title: 'Top Drupal Debugging Techniques',
@@ -1102,6 +1158,13 @@ export const publications = [
       es: 'Un recorrido corto por las principales formas de depurar Drupal: Devel, Xdebug, el sistema de registros y Drupal Console.',
     },
     tags: ['Drupal'],
+    image: {
+      src: '/blog/drupal-debugging.webp',
+      alt: {
+        en: 'A laptop showing a code editor on a wooden desk, with a person’s hands beside it',
+        es: 'Un portátil que muestra un editor de código sobre un escritorio de madera, con las manos de una persona al lado',
+      },
+    },
   },
   {
     title: 'Troubleshoot Your Website in 8 Easy Steps',
@@ -1114,5 +1177,12 @@ export const publications = [
       es: 'Ocho pasos generales para arreglar un sitio web con problemas, desde revisar el servidor y sus registros hasta pruebas de velocidad, enlaces rotos y monitoreo de disponibilidad.',
     },
     tags: ['QA'],
+    image: {
+      src: '/blog/website-troubleshooting.webp',
+      alt: {
+        en: 'Illustration of a hand using a wrench on a gear shown on a computer screen',
+        es: 'Ilustración de una mano que usa una llave inglesa sobre un engranaje en la pantalla de un computador',
+      },
+    },
   },
 ]
