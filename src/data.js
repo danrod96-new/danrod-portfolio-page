@@ -936,7 +936,7 @@ export const education = {
 }
 
 // Articles published on other sites, listed under the blog newest first (in any order here). Titles stay in the
-// language they were written in (lang).
+// language they were written in (lang). An optional `image` (a file in public/blog/, with alt text) tops the card.
 export const publications = [
   {
     title: 'WordPress vs Drupal for Healthcare Websites: Which is the Right Choice?',
@@ -949,6 +949,13 @@ export const publications = [
       es: 'Comparación de WordPress y Drupal para sitios de salud en seguridad y cumplimiento de HIPAA, costo, escalabilidad, integraciones con historias clínicas y edición, con un marco para elegir entre ambos.',
     },
     tags: ['Drupal', 'WordPress', 'Security'],
+    image: {
+      src: '/blog/wordpress-vs-drupal-healthcare.webp',
+      alt: {
+        en: 'A healthcare professional in a white coat with a stethoscope looks at a laptop in a bright office',
+        es: 'Una persona profesional de la salud, con bata blanca y estetoscopio, mira un portátil en una oficina luminosa',
+      },
+    },
   },
   {
     title: 'How to Use the Paragraphs Module for Healthcare Websites',

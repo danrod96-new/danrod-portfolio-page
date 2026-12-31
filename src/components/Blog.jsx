@@ -54,6 +54,7 @@ export function Publications({ limit }) {
       <div className="grid">
         {shown.map((pub) => (
           <a key={pub.url} className="post-card card" href={pub.url} target="_blank" rel="noreferrer">
+            {pub.image && <img className="cover" src={pub.image.src} alt={p(pub.image.alt)} loading="lazy" />}
             <p className="post-meta mono muted">
               <time dateTime={pub.date}>{formatDate(pub.date, lang)}</time> · {pub.site}
             </p>
