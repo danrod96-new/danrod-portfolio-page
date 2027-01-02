@@ -8,6 +8,7 @@ Personal portfolio for Daniel Rodriguez (Full Stack Drupal / Web Developer), bui
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # static output in dist/
+npm test         # also run by the GitHub deployment, which stops if a test fails
 ```
 
 ## Editing content
@@ -66,7 +67,7 @@ language (`/blog/<slug>/og.png`, `/es/blog/<slug>/og.png`) with its title, tags,
 
   Visitors see the picture (16:9, in `public/blog/`), a play button and a note that playing loads the video from YouTube.
   Nothing is requested from YouTube before that click, so the site needs no cookie popup. **Before publishing the first
-  video**, add YouTube to the privacy policy ([`src/content/privacy.js`](src/content/privacy.js)); `npm test` fails until you do.
+  video**, add YouTube to the privacy policy ([`src/content/privacy.js`](src/content/privacy.js)); `npm test` fails until you do, and so does the deployment.
 - Optional `"image": { "src": "/blog/picture.webp", "alt": { "en": "…", "es": "…" } }` shows a picture at the top of the post's card.
   It isn't added to the post itself; put it in `body` too if you want it there.
 - `"draft": true` shows the post in `npm run dev` only, not on the live site.
@@ -91,7 +92,12 @@ language (`/blog/<slug>/og.png`, `/es/blog/<slug>/og.png`) with its title, tags,
 - **Terminal** — a small shell (`help`, `whoami`, `modules`, `blog`, `contact`…)
 - **Contact** — form sent through [Web3Forms](https://web3forms.com) (access key in `src/data.js`), so the pages themselves don’t show an email address
 - **Privacy** — policy page at `/privacy/`, linked from the footer and the contact form; edit [`src/content/privacy.js`](src/content/privacy.js) whenever the site adds or drops a service
-- **Resume** — menu link to `public/Daniel-Rodriguez-Resume.pdf`, a copy of the CV with the email kept but no street address or phone numbers
+- **Resume** — menu link to `public/Daniel-Rodriguez-Resume.pdf`, a copy of the CV with the email kept but no street address or phone numbers (two pages).
+  Edit [`resume/resume.html`](resume/resume.html), then rebuild the PDF from the project folder and check it is still two pages:
+
+  ```bash
+  google-chrome --headless=new --no-pdf-header-footer --print-to-pdf=public/Daniel-Rodriguez-Resume.pdf "file://$PWD/resume/resume.html"
+  ```
 
 Link previews on social sites and chat apps use `public/og-image.jpg` (1200×630), set in `index.html`; blog posts use
 their own generated image instead.
