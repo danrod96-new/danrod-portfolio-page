@@ -3,7 +3,7 @@
 const en = {
   meta: {
     title: 'Daniel Rodriguez · Drupal & Web Developer',
-    description: 'Daniel Rodriguez, Full Stack Drupal and Web Developer: 15+ years of Drupal sites, contrib modules used on 217k+ sites, DevOps and Linux.',
+    description: 'Daniel Rodriguez, Full Stack Drupal and Web Developer: 15+ years of Drupal sites, contrib modules with 217k+ combined installs, DevOps and Linux.',
   },
   skip: 'Skip to content',
   newTab: '(opens in a new tab)',
@@ -155,7 +155,7 @@ const en = {
 const es = {
   meta: {
     title: 'Daniel Rodriguez · Desarrollador Drupal y Web',
-    description: 'Daniel Rodriguez, desarrollador Drupal y web full stack: más de 15 años de sitios Drupal, módulos usados en más de 217 mil sitios, DevOps y Linux.',
+    description: 'Daniel Rodriguez, desarrollador Drupal y web full stack: más de 15 años de sitios Drupal, módulos que suman más de 217 mil instalaciones, DevOps y Linux.',
   },
   skip: 'Ir al contenido',
   newTab: '(se abre en una pestaña nueva)',
