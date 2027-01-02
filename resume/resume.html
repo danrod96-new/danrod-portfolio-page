@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Source of public/Daniel-Rodriguez-Resume.pdf. See "Resume" in README.md for how to rebuild it. Keep it to two pages. -->
+<!-- Source of public/Daniel-Rodriguez-Resume.pdf. See "Resume" in README.md for how to rebuild it. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -26,109 +26,178 @@
 </head>
 <body>
 <h1>Daniel Rodriguez</h1>
-<p class="title">Full Stack Drupal &amp; Web Developer</p>
-<p class="contact">Bogotá, Colombia / Ottawa, Canada · Remote · <a href="mailto:danrod@gmail.com">danrod@gmail.com</a> · <a href="https://danrod.ca">danrod.ca</a></p>
-<p class="contact"><a href="https://www.linkedin.com/in/daniel-rodriguez-38951884/">linkedin.com/in/daniel-rodriguez-38951884</a> · <a href="https://www.drupal.org/u/danrod">drupal.org/u/danrod</a> · <a href="https://github.com/danrod96-new">github.com/danrod96-new</a></p>
+<p class="title">Full Stack Web Developer / DevOps / Linux Sysadmin</p>
+<p class="contact"><a href="mailto:danrod@gmail.com">danrod@gmail.com</a> · <a href="https://danrod.ca">danrod.ca</a> · <a href="https://www.linkedin.com/in/daniel-rodriguez-38951884/">linkedin.com/in/daniel-rodriguez-38951884</a></p>
+<p class="contact"><a href="https://www.drupal.org/u/danrod">drupal.org/u/danrod</a> · <a href="https://github.com/danrod96-new">github.com/danrod96-new</a> · <a href="https://github.com/danrod96">github.com/danrod96</a> (older account)</p>
 
 <h2>Summary</h2>
-<p>Computer Science Engineer with 15+ years of experience building and maintaining websites and applications, most of them on Drupal, from Drupal 6 to Drupal 11. I build custom modules, themes, payment and API integrations, and upgrade older sites to current versions. I contribute to Drupal.org modules, work to WCAG 2.0 AA and AODA accessibility standards, and bring 10+ years of Linux administration and DevOps. I am comfortable explaining technical ideas to non-technical clients.</p>
+<ul>
+  <li>Computer Science Engineer with 15+ years of experience as a full stack Drupal and web developer, building scalable websites and applications, including progressive web apps (PWA).</li>
+  <li>Drupal enthusiast who <a href="https://www.drupal.org/u/danrod/issue-credits">contributes</a> code, patches and documentation to the Drupal module ecosystem.</li>
+  <li>Passionate about GNU/Linux, with 10+ years of experience in day-to-day system administration and, more recently, DevOps. Some experience with BSD systems (learning FreeBSD and OpenBSD).</li>
+  <li>Excellent communication skills: able to explain ideas to non-technical users and stakeholders, and always glad to resolve an issue reported by an end user and learn something new from it.</li>
+  <li>Looking for challenging projects that use my skills and let me learn new frameworks, APIs and programming languages. Currently mastering React and JavaScript, and learning <a href="https://go.dev/">Golang</a>.</li>
+</ul>
 
 <h2>Skills</h2>
-<p><b>Drupal &amp; CMS:</b> Drupal 6–11, Drupal Commerce, Paragraphs, Search API, Twig, WxT, Gutenberg, WordPress</p>
-<p><b>Development:</b> PHP, JavaScript, React, Vue.js, Node.js, jQuery, REST, SOAP, HTML5, CSS3, Sass, Bootstrap 5, MySQL, Golang (learning)</p>
-<p><b>DevOps &amp; hosting:</b> Linux, Bash, Git, GitLab CI/CD, GitHub Actions, AWS, DigitalOcean, Acquia, Pantheon, Apache, NGINX, Varnish, Solr, Elasticsearch</p>
-<p><b>Quality &amp; tools:</b> WCAG, AODA, PHPUnit, Selenium, axe-core, Jira, Trello, Scrum/Agile, Claude Code, ChatGPT, OpenCode</p>
+<p><b>Drupal &amp; CMS:</b> Drupal, site building, WxT, WordPress</p>
+<p><b>Development:</b> PHP, JavaScript, React, Node.js, HTML5, CSS3, Sass, Dart Sass, Bootstrap 5, Gulp.js, Grunt.js, REST APIs, SOAP, SQL databases, MySQL, Golang (in training)</p>
+<p><b>DevOps &amp; hosting:</b> Linux, UNIX, Bash scripting, Git, GitLab CI/CD, GitHub Actions, AWS, DigitalOcean, Pantheon, Acquia, Apache, NGINX, Varnish, Elasticsearch, Solr</p>
+<p><b>Quality &amp; accessibility:</b> WCAG, AODA, QA, unit and functional testing, PHPUnit, Selenium</p>
+<p><b>Tools &amp; methods:</b> Scrum/Agile, Jira, Trello, AI, Claude Code, ChatGPT, OpenCode</p>
 
-<h2>Experience</h2>
+<h2>Work experience</h2>
 
 <div class="job">
   <div class="job__head"><h3>Web Developer, OPTASY Inc.</h3><span>Sep 2021 – Present</span></div>
-  <ul>
-    <li>Built a custom payment gateway for cheque and wire payments on the <a href="https://www.givegreen.com/">GiveGreen</a> donation platform (Drupal 10, Drupal Commerce 2), with a new Vue.js module.</li>
-    <li>Developed REST API endpoints on Drupal 9 as the backend of a mobile app for foodies and restaurant owners.</li>
-    <li>Built a Node.js and Google Maps app for the law firm <a href="https://www.mccarthy.ca/en">McCarthy Tétrault</a> that plots locations from a Google Sheet, and integrated it into their Drupal site.</li>
-    <li>Maintain <a href="https://www.drupal.org/project/gutenberg_ai_tools">Gutenberg AI Tools</a>, a React block that brings AI prompts into the editor, and the <a href="https://www.drupal.org/project/sshop">SShop</a> Commerce theme, whose build I moved from Gulp to Dart Sass.</li>
-    <li>Upgraded OPTASY’s contributed modules to Drupal 9, 10 and 11, and wrote PHPUnit tests for contributed and custom modules.</li>
-    <li>Support client sites on Acquia and Pantheon: security updates, custom modules, theming and Solr search. Also maintain WordPress sites, including <a href="https://kirkorarchitects.com/">Kirkor Architects</a> and <a href="https://choosecanadaorganic.ca/">Choose Canada Organic</a>.</li>
-  </ul>
+<ul>
+  <li>Implemented a custom payment gateway for wire (cheque) payments on the donation platform <a href="https://www.givegreen.com/">GiveGreen</a>, which runs on Drupal Commerce 2 (Drupal 10), using custom PHP, the Drupal API and a new Vue.js module.</li>
+  <li>Maintain <a href="https://www.drupal.org/project/sshop">SShop</a>, a Drupal 9/10 theme for Commerce based on Bootstrap 3. Migrated its build from Gulp.js to Dart Sass, which made it much simpler and more stable, and made many Sass and JavaScript improvements.</li>
+  <li>Maintain <a href="https://www.drupal.org/project/gutenberg_ai_tools">Gutenberg AI Tools</a>, a Drupal module for the <a href="https://www.drupal.org/project/gutenberg">Gutenberg editor</a>. Its block plugin, written in React/JSX, lets editors send a prompt to an AI engine and shows the answer in a single block.</li>
+  <li>Upgraded the Drupal contributed modules maintained by OPTASY, moving older Drupal 8 modules to Drupal 9, 10 and 11.</li>
+  <li>Developed GET and POST REST API endpoints on a Drupal 9 site used as the backend of a mobile application for foodies and restaurant owners, and tested them with Postman.</li>
+  <li>Built a JavaScript/Node.js application for the law firm <a href="https://www.mccarthy.ca/en">McCarthy Tétrault</a> that reads coordinates and customer data from a Google Sheet and displays them as markers on an interactive map with the Google Maps API. Integrated it into an existing Drupal 9 site.</li>
+  <li>Wrote Unit, Kernel, Functional and FunctionalJavascript tests with PHPUnit for many of our contributed modules and some clients’ custom modules, along with manual testing and automated QA testing with an internal tool.</li>
+  <li>Supported legacy Drupal 6, 7, 8 and 9 sites: security updates, theme and Views changes, and custom modules in PHP.</li>
+  <li>Carried out custom development on client Drupal sites, mostly hosted on Acquia and Pantheon, including extensive work integrating custom views with the Solr search engine (Search API).</li>
+  <li>Made styling and theming changes to client Drupal sites with Twig, PHP, CSS and JavaScript, using tools such as Gulp.js, npm and Grunt.</li>
+  <li>Maintained the WordPress sites <a href="https://kirkorarchitects.com/">Kirkor Architects</a> and <a href="https://choosecanadaorganic.ca/">Choose Canada Organic</a>: plugin and security updates, styling and theming changes.</li>
+  <li>Used Jira and Confluence to manage projects and document client websites.</li>
+</ul>
 </div>
 
 <div class="job">
   <div class="job__head"><h3>Senior Drupal Developer, Cyan Solutions</h3><span>Mar 2019 – Sep 2023</span></div>
-  <ul>
-    <li>Built <a href="https://opto.ca/">opto.ca</a> for the Canadian Association of Optometrists from scratch on Drupal 8, with a custom Bootstrap 5 theme and modules for its Eye Health Library and country-wide Find a Doc search.</li>
-    <li>Added a student registration workflow to opto.ca, connected to the Wicket API, with approval by administrators.</li>
-    <li>Built two campaign sites for the association: <a href="https://visionatwork.ca/">Vision at Work</a> (Drupal 10, glasses catalog) and <a href="https://dontlosesight.ca/">Don’t Lose Sight</a> (reusable Paragraphs components, Elasticsearch).</li>
-    <li>Created a Stripe donation gateway for <a href="https://beechwoodottawa.ca/en/donation">Beechwood Cemetery</a> on Drupal Commerce 2.</li>
-    <li>Rebuilt the bilingual (EN/FR) <a href="https://cahrc-ccrha.ca/">Canadian Agricultural Human Resource Council</a> site on Drupal 9, and helped launch the <a href="https://www.ajc-ajj.ca/">Association of Justice Counsel</a> site.</li>
-    <li>Fixed global search on <a href="https://www.coach.ca/">coach.ca</a> so that English and French results stay separate, and set up Azure single sign-on for a client’s Drupal site.</li>
-    <li>Upgraded sites from Drupal 8 to 9 and 10, refactoring custom modules and patching contributed ones.</li>
-    <li>Ran the company’s Linux server and GitLab CI/CD deployments, and automated testing with Selenium and PHPUnit.</li>
-  </ul>
+<ul>
+  <li>Created custom Drupal 7, 8, 9 and 10 themes (Bootstrap 5 and Zen sub-themes) from Photoshop and Illustrator design files.</li>
+  <li>Built the <a href="https://opto.ca/">Canadian Association of Optometrists</a> (CAO) site from scratch on Drupal 8, with a custom <a href="https://www.drupal.org/project/bootstrap5">Bootstrap 5</a> sub-theme in PHP, Twig, Sass and JavaScript. Built custom modules, running on PHP 8.1+, for its <a href="https://opto.ca/eye-health-library">Eye Health Library</a> and its <a href="https://opto.ca/find-doc">Find a Doc</a> tool, which finds optometrists across the country.</li>
+  <li>Implemented a <a href="https://opto.ca/student-membership-form">student registration workflow</a> for the CAO site that connects to the Wicket API and lets administrators approve or deny registrations.</li>
+  <li>Built the Drupal 10 site for the CAO’s <a href="https://visionatwork.ca/">Vision at Work</a> campaign: a Bootstrap 5 sub-theme, site building for its informative pages, a catalog of glasses for people with vision impairment, and the Find a Doc tool with its Wicket integration.</li>
+  <li>Built the site for the CAO’s <a href="https://dontlosesight.ca/">Don’t Lose Sight</a> campaign with a Bootstrap 5 sub-theme. Used the <a href="https://www.drupal.org/project/paragraphs">Paragraphs</a> module to create reusable components (CTA box, content cards, basic image, button, text and media section), and set up Elasticsearch to index the resources in its <a href="https://dontlosesight.ca/information-hub">Information Hub</a>.</li>
+  <li>Refactored the <a href="https://cahrc-ccrha.ca/">Canadian Agricultural Human Resource Council</a> site on Drupal 9 with a Bootstrap 5 sub-theme, the same kind of reusable Paragraphs components, and localization in English and French.</li>
+  <li>Created a custom Drupal 8 payment gateway for online donations to <a href="https://beechwoodottawa.ca/en/donation">Beechwood Cemetery</a>, built in PHP on the Drupal Commerce 2 API and connected to <a href="https://stripe.com/en-ca">Stripe</a>.</li>
+  <li>Helped launch the new <a href="https://www.ajc-ajj.ca/">Association of Justice Counsel</a> site: refactored the <a href="https://www.ajc-ajj.ca/representation/intake-form">intake form</a> to make it more user-friendly, added the conditional rules the client requested, fixed the formatting of outgoing emails, and did additional front-end work. Changed the deployment workflow so that core updates no longer overwrite changes to the .htaccess file.</li>
+  <li>Fixed many issues with global search on the <a href="https://www.coach.ca/">Coaching Association of Canada</a> site: added rules to exclude certain pages and a hook implementation that keeps French results out of English searches, and vice versa.</li>
+  <li>Set up single sign-on (SSO) between a client’s Drupal site and its internal Azure authentication system.</li>
+  <li>Upgraded sites from Drupal 8 to Drupal 9 and 10 with Composer: core and contributed module upgrades, custom PHP patches where needed, and refactoring of custom modules.</li>
+  <li>Maintained client sites up to Drupal 10 and 11, keeping core and contributed modules current with security updates and free of deprecated or unsupported modules.</li>
+  <li>Provided IT and DevOps support for the company’s Linux server, which hosted many client websites: security packages and policies, performance improvements, day-to-day tasks, accounts and services for new client sites, and integration with GitLab pipelines.</li>
+  <li>Maintained the project Git repositories on GitLab and implemented CI/CD pipelines to deploy code and theme changes to the staging and live sites.</li>
+  <li>Automated QA testing with Selenium and wrote Unit, Kernel, Functional and FunctionalJavascript tests with PHPUnit to find and fix errors.</li>
+  <li>Tested client websites on desktop and mobile devices (iOS and Android) to make sure they displayed correctly.</li>
+  <li>Wrote client documentation for each delivered feature with Scribe, and used Trello to manage projects and track progress.</li>
+</ul>
 </div>
 
-<div class="job job--short">
+<div class="job">
   <div class="job__head"><h3>Drupal Developer, OpenConcept Consulting</h3><span>Dec 2017 – Mar 2019</span></div>
-  <ul>
-    <li>Worked on the team that built <a href="https://www.cnib.ca/en">cnib.ca</a>, implementing UX and WCAG 2.0 AA improvements for screen reader users.</li>
-    <li>Developed custom Drupal 7 and 8 modules and mobile-first themes with Sass and Twig.</li>
-    <li>Set up Selenium with axe-core to find and fix accessibility issues, and contributed patches to Drupal core and modules.</li>
-  </ul>
+<ul>
+  <li>Worked on the team that built the <a href="https://www.cnib.ca/en">CNIB</a> site. Helped the UX experts implement their suggestions in the theme, and made many UX improvements to meet the WCAG 2.0 AA standard.</li>
+  <li>Created custom Drupal 7 and 8 modules (PHP 7.3, jQuery and HTML) for functionality requested by clients.</li>
+  <li>Helped develop custom mobile-first themes on Drupal 8 with a modular design approach: CSS3/Sass styling, custom Twig templates for special layouts, and JavaScript/jQuery code for UX improvements.</li>
+  <li>Contributed patches for bugs and feature requests in Drupal core and contributed modules, as part of <a href="https://www.drupal.org/openconcept-consulting-inc">OpenConcept’s work on Drupal.org</a>.</li>
+  <li>Changed the HTML structure of websites to make pages accessible and readable by screen readers (JAWS and NVDA), in line with WCAG 2.0 AA.</li>
+  <li>Implemented Selenium with the axe-core library to find, report and fix accessibility issues and to automate QA testing.</li>
+</ul>
 </div>
 
-<div class="job job--short">
+<div class="job">
   <div class="job__head"><h3>Drupal Developer (Contractor), University of Ottawa – LeverageTek</h3><span>Sep 2016 – Aug 2017</span></div>
-  <ul>
-    <li>Migrated Faculty of Medicine sites from HTML4 to the university’s Drupal 7 platform, in English and French.</li>
-    <li>Checked sites against AODA requirements and made PDF and Word documents readable by screen readers.</li>
-  </ul>
+<ul>
+  <li>Migrated older HTML4 sites of the <a href="https://www.uottawa.ca/faculty-medicine/">Faculty of Medicine</a> to the Drupal 7 platform customized by the university’s IT department (HTML5 and CSS3).</li>
+  <li>Followed SEO practices and WCAG 2.0 AA accessibility standards on the migrated sites, especially for content in both French and English.</li>
+  <li>Validated sites with the Ontario accessibility checker (<a href="https://www.aoda.ca/">AODA</a>) and applied the fixes requested.</li>
+  <li>Added custom CSS and HTML to the migrated sites where needed, following the university’s corporate styles and layouts.</li>
+  <li>Helped faculty staff update their websites.</li>
+  <li>Fixed accessibility issues in PDF and Word files so that screen readers could read them.</li>
+</ul>
 </div>
 
-<div class="job job--short">
+<div class="job">
   <div class="job__head"><h3>Application Administrator, Colombian Ministry of Education</h3><span>Sep 2015 – Mar 2016</span></div>
-  <ul>
-    <li>Administered Linux servers, automated routine work in Bash, and deployed and debugged PHP and Java applications on Apache, NGINX, Tomcat and JBoss.</li>
-  </ul>
+<ul>
+  <li>Performed day-to-day Linux server tasks: backups, restarting services, installing and upgrading packages, setting up cron jobs, applying security policies, and checking CPU, memory and file system usage.</li>
+  <li>Wrote Bash scripts to clear logs, extract critical information from JBoss logs and move applications between servers.</li>
+  <li>Debugged and fixed PHP and Java applications written by third-party providers.</li>
+  <li>Deployed and debugged web applications running on Apache, NGINX, Tomcat, JBoss and IHS.</li>
+</ul>
 </div>
 
-<div class="job job--short">
-  <div class="job__head"><h3>Web Architect, E-SINERGIA SAS</h3><span>Apr 2014 – Aug 2015</span></div>
-  <ul>
-    <li>Built custom Drupal 6 and 7 modules, themes, and SOAP and REST authentication services; managed Git and AWS infrastructure.</li>
-  </ul>
+<div class="job">
+  <div class="job__head"><h3>Web Architect, E-SINERGIA SAS, Colombia</h3><span>Apr 2014 – Aug 2015</span></div>
+<ul>
+  <li>Created custom Drupal 6 and 7 modules in PHP 5 for clients, with client-side functionality in JavaScript/jQuery.</li>
+  <li>Built custom sub-themes from scratch, based on Bootstrap 3 and Zen.</li>
+  <li>Created SOAP and REST web services for authentication in one of our projects.</li>
+  <li>Ensured good UX and UI standards and compatibility with the main browsers: Chrome, Firefox, Internet Explorer and Safari.</li>
+  <li>Managed the Git infrastructure for storing and deploying code, and the AWS infrastructure hosting client websites and databases.</li>
+</ul>
 </div>
 
-<div class="job job--short">
+<div class="job">
   <div class="job__head"><h3>Unix System Administrator, Getronics – Citibank Colombia</h3><span>Dec 2012 – Sep 2013</span></div>
-  <ul>
-    <li>Operated a data center of 20+ HP-UX, Solaris, AIX and Red Hat servers under Citibank’s security policies.</li>
-  </ul>
+<ul>
+  <li>Managed the operation of a data center with more than 20 Unix and Linux servers, including HP-UX 11.11, Solaris 8 and 10, AIX 5.3 and RHEL 6.</li>
+  <li>Performed day-to-day Unix administration: backups, installing and removing packages, and fixes to the RAID setup.</li>
+  <li>Applied the security policies mandated by Citibank headquarters.</li>
+  <li>Worked with providers (IBM, Oracle and Dell) to replace and upgrade hardware such as disks, cooling fans and CPUs.</li>
+  <li>Administered Windows Server 2003 and 2008 servers: processes, users, software installation, scheduled tasks, and CPU, disk and memory checks.</li>
+</ul>
 </div>
 
-<div class="job job--short">
-  <div class="job__head"><h3>Drupal Developer, WIT Solutions SAS</h3><span>Jun 2012 – Oct 2012</span></div>
-  <ul>
-    <li>Helped build the Drupal 7 site of the national radio station <a href="https://www.bluradio.com/">BluRadio</a>, including a live player for mobile devices.</li>
-  </ul>
+<div class="job">
+  <div class="job__head"><h3>Drupal Developer, WIT Solutions SAS, Colombia</h3><span>Jun 2012 – Oct 2012</span></div>
+<ul>
+  <li>Hired temporarily to help finish a project on time, as part of a small team building a new Drupal 7 site for the national radio station <a href="https://www.bluradio.com/">BluRadio</a>, launched in 2012.</li>
+  <li>Implemented the site’s online radio player with JavaScript/jQuery and HTML5 templates, making sure it worked on Android, iOS and BlackBerry PlayBook devices.</li>
+  <li>Helped implement a new custom theme based on <a href="https://www.drupal.org/project/omega">Omega</a>.</li>
+</ul>
 </div>
 
-<div class="job job--short">
-  <div class="job__head"><h3>Support Engineer &amp; Web Developer, CEET (El Tiempo)</h3><span>Mar 2010 – May 2012</span></div>
-  <ul>
-    <li>Deployed changes to the newspaper site <a href="https://eltiempo.com">eltiempo.com</a> and launched Portafolio and ALO Mujeres on Drupal 7 across a Linux server farm.</li>
-    <li>Sped up older sites with Redis, Varnish and Memcached, and provided 24/7 infrastructure support.</li>
-  </ul>
+<div class="job">
+  <div class="job__head"><h3>Support Engineer and Web Developer, CEET, Colombia</h3><span>Mar 2010 – May 2012</span></div>
+<ul>
+  <li>Started by helping deploy changes to the newspaper’s main website, <a href="https://eltiempo.com/">eltiempo.com</a>.</li>
+  <li>Set up Apache servers, managed packages, and deployed, load-tested and debugged PHP applications, including those delivered by contractors.</li>
+  <li>Made theming and styling changes to Drupal 6 and 7 portals. Launched the first Drupal 7 release of <a href="https://portafolio.co/">Portafolio</a>, with performance improvements to handle its high traffic.</li>
+  <li>Launched the first Drupal 7 site of <a href="https://alo.co/">ALO Mujeres</a>, with custom functionality, and deployed it across the company’s farm of Linux servers.</li>
+  <li>Implemented <a href="https://ant.apache.org/">Apache Ant</a> tasks to deploy code changes to Drupal 7 sites from a Subversion (SVN) repository.</li>
+  <li>Made legacy sites faster with Redis, Varnish and Memcached.</li>
+  <li>Created reports from Oracle and MySQL databases.</li>
+  <li>Provided 24/7 on-site and remote support for the infrastructure.</li>
+</ul>
 </div>
 
-<h2>Open source</h2>
-<p><b>Co-maintainer:</b> <a href="https://www.drupal.org/project/backup_migrate">Backup and Migrate</a> (121k sites), <a href="https://www.drupal.org/project/domain">Domain Access</a> (13.3k sites). <b>Author:</b> <a href="https://www.drupal.org/project/jquery_deprecated_functions">jQuery Deprecated Functions</a> (4.1k sites). <b>Contributor:</b> <a href="https://www.drupal.org/project/antibot">Antibot</a> (73.9k sites). Full list: <a href="https://danrod.ca/contributions/">danrod.ca/contributions</a></p>
-
-<h2>Articles and events</h2>
-<p>Author of technical articles on the OPTASY blog, including <i>PHPUnit Testing for your Drupal modules</i>, <i>Enhance Drupal Code Quality with GitLab CI</i> and <i>Migrating from other CMS to Drupal</i>. Full list: <a href="https://danrod.ca/blog/">danrod.ca/blog</a></p>
-<p>Attended DrupalCon Latin America 2015, DrupalCamp Ottawa 2018 and 2024, and Drupal North Montréal 2018.</p>
-
-<h2>Education and certification</h2>
+<h2>Education</h2>
 <p><b>Bachelor of Computer Science</b>, Universidad Industrial de Santander, Colombia, 2002 – 2009</p>
-<p><b>IELTS General</b>, English level C1, February 2020</p>
+
+<h2>Certifications</h2>
+<p><b>IELTS General</b>, taken on February 22, 2020. Overall score: C1. Test Report Form Number: 19CA01515 RODD 335G (certificate available on request).</p>
+
+<h2>Courses and events attended</h2>
+<ul>
+  <li>DrupalCamp Ottawa 2024: how artificial intelligence (AI) can benefit Drupal sites, and the modules that help editors create new content.</li>
+  <li>Drupal North Montréal 2018</li>
+  <li>DrupalCamp Ottawa 2018: Drupal 8 development and site building, and the latest Drupal 8 features.</li>
+  <li>DrupalCon Latin America 2015</li>
+</ul>
+
+<h2>Publications</h2>
+<p>Articles on the OPTASY blog:</p>
+<ul>
+  <li><a href="https://optasy.com/blog/wordpress-vs-drupal-healthcare-websites-which-right-choice">WordPress vs Drupal for Healthcare Websites: Which is the Right Choice?</a>, August 2025</li>
+  <li><a href="https://optasy.com/blog/advanced-drupal-troubleshooting-techniques">Advanced Drupal Troubleshooting Techniques</a>, August 2024</li>
+  <li><a href="https://optasy.com/blog/how-use-paragraphs-module-healthcare-websites">How to Use the Paragraphs Module for Healthcare Websites</a>, July 2024</li>
+  <li><a href="https://optasy.com/blog/best-drupal-modules-government-websites">Best Drupal Modules for Government Websites</a>, June 2024</li>
+  <li><a href="https://optasy.com/blog/migrating-other-cms-drupal-step-step-guide-2024">Migrating from other CMS to Drupal: A Step-by-Step Guide for 2024</a>, June 2024</li>
+  <li><a href="https://optasy.com/blog/best-drupal-modules-higher-education-websites">Best Drupal Modules for Higher Education Websites</a>, June 2024</li>
+  <li><a href="https://optasy.com/blog/phpunit-testing-your-drupal-modules">PHPUnit Testing for your Drupal modules</a>, May 2024</li>
+  <li><a href="https://optasy.com/blog/enhance-drupal-code-quality-gitlab-ci">Enhance Drupal Code Quality with GitLab CI</a>, January 2024</li>
+  <li><a href="https://optasy.com/blog/embracing-evolution-unpacking-new-features-drupal-10-2">Embracing Evolution: Unpacking New Features of Drupal 10.2</a>, January 2024</li>
+  <li><a href="https://optasy.com/blog/summary-ai-tools-available-drupal-ecosystem">A Summary of AI Tools Available in the Drupal Ecosystem</a>, December 2023</li>
+  <li><a href="https://optasy.com/blog/12-steps-install-drupal-wxt">12 Steps to Install Drupal WxT</a>, November 2023</li>
+  <li><a href="https://optasy.com/blog/top-drupal-debugging-techniques">Top Drupal Debugging Techniques</a>, January 2023</li>
+  <li><a href="https://optasy.com/blog/troubleshoot-your-website-8-easy-steps">Troubleshoot Your Website in 8 Easy Steps</a>, January 2023</li>
+</ul>
 </body>
 </html>

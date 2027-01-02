@@ -92,8 +92,8 @@ language (`/blog/<slug>/og.png`, `/es/blog/<slug>/og.png`) with its title, tags,
 - **Terminal** — a small shell (`help`, `whoami`, `modules`, `blog`, `contact`…)
 - **Contact** — form sent through [Web3Forms](https://web3forms.com) (access key in `src/data.js`), so the pages themselves don’t show an email address
 - **Privacy** — policy page at `/privacy/`, linked from the footer and the contact form; edit [`src/content/privacy.js`](src/content/privacy.js) whenever the site adds or drops a service
-- **Resume** — menu link to `public/Daniel-Rodriguez-Resume.pdf`, a copy of the CV with the email kept but no street address or phone numbers (two pages).
-  Edit [`resume/resume.html`](resume/resume.html), then rebuild the PDF from the project folder and check it is still two pages:
+- **Resume** — menu link to `public/Daniel-Rodriguez-Resume.pdf`, a copy of the CV with the email kept but no street address or phone numbers.
+  Edit [`resume/resume.html`](resume/resume.html), then rebuild the PDF from the project folder:
 
   ```bash
   google-chrome --headless=new --no-pdf-header-footer --print-to-pdf=public/Daniel-Rodriguez-Resume.pdf "file://$PWD/resume/resume.html"
